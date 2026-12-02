@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>Mentions & Features | Jyoti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    
+    <style>
+        .main-container { padding: 140px 8% 80px 8%; max-width: 1100px; margin: 0 auto; position: relative; }
+        .page-title { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 15px; font-weight: 800; }
+        .page-subtitle { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; line-height: 1.6; }
+        
+        /* --- FLOATING BACKGROUND MAP ELEMENTS --- */
+        .deco-icon {
+            position: absolute;
+            color: rgba(110, 142, 34, 0.08);
+            font-size: 2.2rem;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .deco-globe { top: 120px; right: 8%; transform: rotate(10deg); }
+        .deco-map { bottom: 200px; left: 3%; transform: rotate(-15deg); }
+
+        /* --- TRUE MASONRY COLUMN LAYOUT --- */
+        .features-grid { 
+            column-count: 2; /* Automatically distributes cards into two fluid vertical streams */
+            column-gap: 30px;
+        }
+        
+        .feature-card { 
+            break-inside: avoid; /* Prevents card framework from splitting in half cross-column */
+            margin-bottom: 30px; 
+            border: 1px solid #e2e8f0; 
+            border-radius: 12px; 
+            background: var(--white); 
+            transition: all 0.3s ease; 
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+            overflow: hidden;
+        }
+        .feature-card:hover { 
+            transform: translateY(-4px); 
+            box-shadow: 0 12px 25px rgba(0,0,0,0.06); 
+            border-color: rgba(42,92,145,0.2); 
+        }
+        
+        /* Fluid Image Wrapper: Card adapts completely to showcase full image proportions */
+        .feature-image-wrapper {
+            width: 100%;
+            height: auto; 
+            max-height: 550px;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: zoom-in;
+        }
+
+        /* Hover Overlay Zoom Indicator */
+        .feature-image-wrapper::before {
+            content: '\f00e'; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(42, 92, 145, 0.4);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+        .feature-image-wrapper:hover::before {
+            opacity: 1;
+        }
+
+        .feature-image-wrapper img {
+            width: 100%;
+            height: auto;
+            max-height: 550px;
+            object-fit: cover; 
+            transition: transform 0.3s ease;
+            z-index: 1;
+        }
+
+        /* Card Text Content Area */
+        .feature-content {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .feature-meta { font-size: 0.8rem; text-transform: uppercase; color: var(--accent-green); font-weight: 700; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
+        .feature-title { font-size: 1.15rem; font-weight: 600; color: var(--primary-blue); margin: 10px 0 8px 0; line-height: 1.4; }
+        .feature-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 20px; }
+
+        /* Link Action Bar Group */
+        .feature-links-group {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-top: 1px dotted #e2e8f0;
+            padding-top: 15px;
+        }
+
+        .feature-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .feature-btn:hover { color: var(--accent-green); }
+        .feature-btn i { font-size: 0.8rem; }
+
+        /* --- LIGHTBOX MODAL STYLES --- */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox-modal.active { display: flex; opacity: 1; }
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 85%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .lightbox-modal.active .lightbox-content { transform: scale(1); }
+        .lightbox-close {
+            position: absolute;
+            top: 30px; right: 40px;
+            color: #f8fafc;
+            font-size: 2.5rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .lightbox-close:hover { color: var(--accent-green); }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 850px) {
+            .features-grid { column-count: 1; } /* Fallback to a single uniform list stream on small views */
+        }
+        @media (max-width: 768px) { 
+            .main-container { padding: 120px 5% 60px 5%; } 
+            .lightbox-close { top: 20px; right: 25px; font-size: 2rem; }
+            .feature-links-group { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="../index.html" class="logo-frame">
+            <img src="../assets/logo.png" class="portfolio-logo" alt="Jyoti logo, home">
+        </a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../about/about.html">About</a>
+            <a href="../projects/index.html">Projects</a>
+            <a href="../outreach/outreach.html">Outreach</a>
+            <a href="../blogs/blogs.html">Blogs</a>
+            <a href="../about/mentions.html" class="active" aria-current="page">Mentions</a>
+            <a href="../index.html#contact">Contact</a>
+            <a href="../assets/resume.pdf" target="_blank">Resume</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        
+        <i class="fa-solid fa-earth-americas deco-icon deco-globe"></i>
+        <i class="fa-solid fa-map deco-icon deco-map"></i>
+        
+        <h1 class="page-title">Mentions & Features</h1>
+        <p class="page-subtitle">Selected speaking invitations, academic milestones, media press, and community recognition.</p>
+            
+        <div class="features-grid">
+            
+            <div class="feature-card">
+                <div class="feature-image-wrapper">
+                    <img src="images/8_PlanetPact.webp" alt="Planet Pact Climate Talks Invitation">
+                </div>
+                <div class="feature-content">
+                    <div class="feature-meta"><i class="fa-solid fa-microphone-lines"></i> Public Speaking</div>
+                    <h3 class="feature-title">Climate Talks by Planet Pact (Delhi)</h3>
+                    <p class="feature-text">Invited to speak at the Delhi edition of Climate Talks. Discussed actionable urban sustainability frameworks and shared localized insights on how multi-criteria spatial modeling can shape resilient cities.</p>
+                    <div class="feature-links-group">
+                        <a href="https://www.linkedin.com/posts/planet-pact_delhi-climatetalks-planetpact-activity-7466357930683113472-VSNm" class="feature-btn" target="_blank"><i class="fas fa-external-link-alt"></i> View Invitation</a>
+                        <a href="climate_talks.html" class="feature-btn" target="_blank"><i class="fa-solid fa-file-powerpoint"></i> View Photo Gallery</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-image-wrapper">
+                    <img src="images/7_ContextMatters.webp" alt="Decoding Heat Stress Presentation Slide">
+                </div>
+                <div class="feature-content">
+                    <div class="feature-meta"><i class="fa-solid fa-temperature-arrow-up"></i> Expert Panel</div>
+                    <h3 class="feature-title">Context Matters: Decoding Heat Stress</h3>
+                    <p class="feature-text">Presented on mapping surface temperatures and environmental heat metrics. Detailed the use of satellite earth observations to identify vulnerable urban heat pockets and inform mitigation policies.</p>
+                    <div class="feature-links-group">
+                        <a href="https://www.linkedin.com/posts/gaialinkearth_climateaction-heatstress-urbanresilience-activity-7447602630031331328-sGkc" class="feature-btn" target="_blank"><i class="fas fa-external-link-alt"></i> View Announcement</a>
+                        <a href="https://canva.link/yujv2e9z1e18iq4" class="feature-btn" target="_blank"><i class="fa-solid fa-file-powerpoint"></i> View Presentation</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-image-wrapper">
+                    <img src="images/6_Womens_day_QGIS.webp" alt="International Women's Day Presentation Panel">
+                </div>
+                <div class="feature-content">
+                    <div class="feature-meta"><i class="fa-solid fa-person-dress"></i> Panelist</div>
+                    <h3 class="feature-title">International Women's Day Spotlight</h3>
+                    <p class="feature-text">Invited as a guest speaker to share career milestones in the geospatial tech sector. Spoke on fostering gender diversity in STEM, coding for earth observations, and navigating technical domains.</p>
+                    <div class="feature-links-group">
+                        <a href="https://www.linkedin.com/feed/update/urn:li:activity:7436296980248612864" class="feature-btn" target="_blank"><i class="fas fa-external-link-alt"></i> View LinkedIn Post</a>
+                        <a href="https://docs.google.com/presentation/d/1CD3X7pLzBvKC80maGDCg4oAa0NYWxycA2MMZReFmp_8/edit?usp=sharing" class="feature-btn" target="_blank"><i class="fa-solid fa-file-powerpoint"></i> View Panel Slides</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-image-wrapper">
+                    <img src="images/5_DecanHerald.webp" alt="Deccan Herald Newspaper Clipping">
+                </div>
+                <div class="feature-content">
+                    <div class="feature-meta"><i class="fa-solid fa-newspaper"></i> Media Press</div>
+                    <h3 class="feature-title">Featured in Deccan Herald</h3>
+                    <p class="feature-text">Profiled alongside dynamic mapping professionals taking up the global #30DayMapChallenge. Highlighted the role of data storytelling and cartography in making complex analytical grids understandable to the public.</p>
+                    <div class="feature-links-group">
+                        <a href="https://www.deccanherald.com/india/karnataka/bengaluru/bengalureans-take-up-30-day-map-challenge-2788620" class="feature-btn" target="_blank"><i class="fas fa-external-link-alt"></i> Read Article</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-image-wrapper">
+                    <img src="images/2_BM_mention.jpg" alt="Boineelo Moyo LinkedIn Post Screenshot">
+                </div>
+                <div class="feature-content">
+                    <div class="feature-meta"><i class="fa-solid fa-map-pin"></i> Global Outreach</div>
+                    <h3 class="feature-title">#30DayMapChallenge Highlight</h3>
+                    <p class="feature-text">Recognized by Boineelo Moyo during the annual mapping challenge for creative visualization and cartographic execution, bringing thematic clarity to intricate dataset packages.</p>
+                    <div class="feature-links-group">
+                        <a href="https://www.linkedin.com/posts/boineelo_30daymapchallenge-30daymapchallenge-activity-7135945499466977280-tyik" class="feature-btn" target="_blank"><i class="fas fa-external-link-alt"></i> View LinkedIn Post</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-image-wrapper">
+                    <img src="images/1_IEEE_BestThesis.webp" alt="IEEE GRSS Certificate Illustration">
+                </div>
+                <div class="feature-content">
+                    <div class="feature-meta"><i class="fa-solid fa-award"></i> Academic Honor</div>
+                    <h3 class="feature-title">IEEE-GRSS Best Thesis Nomination</h3>
+                    <p class="feature-text">Nominated for the best thesis award framework by the IEEE Geoscience and Remote Sensing Society (Kerala Chapter) for innovative research in semi-automated built-up extraction on Google Earth Engine.</p>
+                    <div class="feature-links-group">
+                        <span class="feature-btn" style="color: var(--text-muted); cursor: default;"><i class="fa-solid fa-certificate"></i> Certificate Issued</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="lightbox-modal" id="lightboxModal">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img class="lightbox-content" id="lightboxTargetImg" src="" alt="Maximized View">
+    </div>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h4>JYOTI</h4>
+                <p style="color: #64748b; font-size: 0.85rem; margin-top: 4px;">Geospatial Analysis | Remote Sensing | Cartography | Urban Sustainability</p>
+            </div>
+            
+            <div class="footer-links-group">
+                <h5>Connect</h5>
+                <a href="mailto:jyoti9412nitk@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/jyotisingh26/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/geo-ti" target="_blank">GitHub</a>
+            </div>
+
+            <div class="footer-links-group">
+                <h5>Social Outreach</h5>
+                <a href="https://www.instagram.com/geo.ti.maps" target="_blank">Instagram</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <span>© 2026 Jyoti. All rights reserved.</span>
+            <span>Designed with Code <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i></span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById("lightboxModal");
+            const targetImg = document.getElementById("lightboxTargetImg");
+            const closeBtn = document.getElementById("lightboxClose");
+            const imageWrappers = document.querySelectorAll(".feature-image-wrapper");
+
+            imageWrappers.forEach(wrapper => {
+                wrapper.addEventListener("click", () => {
+                    const nestedImg = wrapper.querySelector("img");
+                    if (nestedImg) {
+                        targetImg.src = nestedImg.src;
+                        targetImg.alt = nestedImg.alt;
+                        modal.classList.add("active");
+                        document.body.style.overflow = "hidden";
+                    }
+                });
+            });
+
+            const closeModal = () => {
+                modal.classList.remove("active");
+                document.body.style.overflow = "";
+                setTimeout(() => { targetImg.src = ""; }, 300);
+            };
+
+            closeBtn.addEventListener("click", closeModal);
+            modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("active")) closeModal(); });
+        });
+    </script>
+
+    <script src="../assets/site.js"></script>
+</body>
+</html>

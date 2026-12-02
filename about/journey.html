@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>My Journey | Jyoti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="../style.css">
+    
+    <style>
+        .main-container { padding: 140px 8% 80px 8%; max-width: 1200px; margin: 0 auto; position: relative; }
+        .page-title { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 15px; font-weight: 800; }
+        .page-subtitle { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 40px; line-height: 1.6; max-width: 800px; }
+        
+        /* --- MAP CANVAS INTERACTIVE INTERFACE --- */
+        #journeyMap {
+            width: 100%;
+            height: 550px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            z-index: 1;
+            margin-bottom: 40px;
+        }
+
+        /* --- LEAFLET MODAL POPUP CUSTOM STYLING --- */
+        .leaflet-popup-content-wrapper {
+            border-radius: 12px;
+            padding: 6px;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+            font-family: inherit;
+            max-width: 320px;
+        }
+        .leaflet-popup-tip { background: white; }
+        
+        .popup-header {
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .popup-header h3 {
+            color: var(--primary-blue);
+            font-size: 1.15rem;
+            margin: 0;
+            font-weight: 700;
+        }
+        .popup-header span {
+            font-size: 0.75rem;
+            color: var(--accent-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-top: 2px;
+        }
+        .popup-body p {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--text-dark);
+            margin: 0 0 10px 0;
+        }
+        .popup-body .personal-note {
+            background-color: #f8fafc;
+            border-left: 3px solid var(--accent-green);
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            color: #475569;
+            font-style: italic;
+            border-radius: 0 6px 6px 0;
+            margin: 0;
+        }
+
+        /* --- FLOATING BACKGROUND DECORATIVE ACCENTS --- */
+        .deco-icon {
+            position: absolute;
+            color: rgba(110, 142, 34, 0.08);
+            font-size: 2.2rem;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .deco-globe { top: 120px; right: 8%; transform: rotate(10deg); }
+        .deco-route { bottom: 100px; left: 3%; transform: rotate(-15deg); font-size: 2rem; }
+
+        @media (max-width: 768px) {
+            .main-container { padding: 120px 5% 60px 5%; }
+            #journeyMap { height: 400px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="../index.html" class="logo-frame">
+            <img src="../assets/logo.png" class="portfolio-logo" alt="Jyoti logo, home">
+        </a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../about/about.html" class="active" aria-current="page">About</a>
+            <a href="../projects/index.html">Projects</a>
+            <a href="../outreach/outreach.html">Outreach</a>
+            <a href="../blogs/blogs.html">Blogs</a>
+            <a href="../about/mentions.html">Mentions</a>
+            <a href="../index.html#contact">Contact</a>
+            <a href="../assets/resume.pdf" target="_blank">Resume</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <i class="fa-solid fa-earth-americas deco-icon deco-globe"></i>
+        <i class="fa-solid fa-route deco-icon deco-route"></i>
+
+        <h1 class="page-title">My Professional Journey</h1>
+        <p class="page-subtitle">An interactive look through the spatial coordinates that shape my career. Click on the localized pins below to explore technical milestones alongside the personal narratives behind them.</p>
+
+        <div id="journeyMap"></div>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h4>JYOTI</h4>
+                <p style="color: #64748b; font-size: 0.85rem; margin-top: 4px;">Geospatial Analysis | Remote Sensing | Cartography | Urban Sustainability</p>
+            </div>
+            <div class="footer-links-group">
+                <h5>Connect</h5>
+                <a href="mailto:jyoti9412nitk@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/jyotisingh26/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/geo-ti" target="_blank">GitHub</a>
+            </div>
+            <div class="footer-links-group">
+                <h5>Social Outreach</h5>
+                <a href="https://www.instagram.com/geo.ti.maps" target="_blank">Instagram</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Jyoti. All rights reserved.</span>
+            <span>Designed with Code <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i></span>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Initialize map centered loosely over Southern/Western Asia
+            const map = L.map('journeyMap', {
+                scrollWheelZoom: false // Prevents accidental page-scrolling issues
+            }).setView([20.0, 65.0], 4);
+
+            // 2. Load clean, crisp Minimalist Vector Tiles (Positron flavor fits the theme perfectly)
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                subdomains: 'abcd',
+                maxZoom: 20
+            }).addTo(map);
+
+            // 3. Define the data points (Milestones)
+            const journeyPoints = [
+                {
+                    name: "Surathkal, Karnataka",
+                    coords: [13.0108, 74.7943],
+                    tag: "Academic Foundations (2018 - 2020)",
+                    text: "Earned my Master's degree in Remote Sensing and GIS from the Applied Mechanics Department at NITK. This is where I specialized in cloud computing, culminating in my best-thesis nominated work on Google Earth Engine built-up extraction structures.",
+                    personal: "Where the technical baseline clicked. Discovering how to turn vast arrays of blank earth grids into vivid, actionable map layouts completely changed my career path."
+                },
+                {
+                    name: "Delhi, India",
+                    coords: [28.6139, 77.2090],
+                    tag: "WRI India (2020 - Present)",
+                    text: "Advanced from Consultant to Senior Program Associate at the World Resources Institute India. Spearheading regional GIS-driven environmental strategies, managing atmospheric PM 2.5 arrays, and designing the Urban Heat Analysis models for local Climate Action Plans.",
+                    personal: "My current home workspace. Dealing directly with localized environmental modeling projects means solving challenges right outside my window while growing deeply into professional leadership roles."
+                },
+                {
+                    name: "Doha, Qatar",
+                    coords: [25.2854, 51.5310],
+                    tag: "Future Horizons & Connections",
+                    text: "Actively networking within the Middle Eastern sustainability landscape. Researching regional climate resilience efforts, urban heat mitigation strategies, and building bridges with professional circles centered around environmental engineering.",
+                    personal: "A deeply meaningful destination for me. With my husband settled here, traveling to Doha every few months lets me combine personal relocation plans with expanding my professional map outward globally."
+                },
+                {
+                    name: "Singapore",
+                    coords: [1.3521, 103.8198],
+                    tag: "Global Outreach (Sept 2025)",
+                    text: "Attended the Geo for Good Summit in Singapore, engaging directly with leading international geospatial engineers, Google product managers, and climate developers.",
+                    personal: "An unforgettable milestone that completely reinvigorated my passion for building open-source climate tools and data storytelling frameworks."
+                }
+            ];
+
+            // 4. Render customized markers and map paths dynamically
+            const lineCoordinates = [];
+
+            journeyPoints.forEach(point => {
+                lineCoordinates.push(point.coords);
+
+                // Create a clean marker element
+                const marker = L.marker(point.coords).addTo(map);
+
+                // Build modern custom popup HTML format string
+                const popupContent = `
+                    <div class="popup-header">
+                        <h3>${point.name}</h3>
+                        <span>${point.tag}</span>
+                    </div>
+                    <div class="popup-body">
+                        <p>${point.text}</p>
+                        <p class="personal-note"><strong>Personal Touch:</strong> ${point.personal}</p>
+                    </div>
+                `;
+
+                marker.bindPopup(popupContent);
+            });
+
+            // 5. Draw a elegant dotted flow-line between your travel landmarks
+            const travelPath = L.polyline(lineCoordinates, {
+                color: 'var(--primary-blue)',
+                weight: 2.5,
+                opacity: 0.6,
+                dashArray: '6, 8',
+                lineJoin: 'round'
+            }).addTo(map);
+
+            // Zoom map automatically to cleanly encompass all active nodes together
+            map.fitBounds(travelPath.getBounds(), { padding: [50, 50] });
+        });
+    </script>
+    <script src="../assets/site.js"></script>
+</body>
+</html>

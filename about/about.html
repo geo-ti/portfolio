@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>About Me | Jyoti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    
+    <style>
+        .main-container { padding: 140px 8% 80px 8%; max-width: 1100px; margin: 0 auto; position: relative; }
+        .page-title { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 30px; font-weight: 800; }
+        
+        /* --- CUTE FLOATING SPATIAL BACKGROUND ICONS --- */
+        .deco-icon {
+            position: absolute;
+            color: rgba(110, 142, 34, 0.1); 
+            font-size: 1.8rem;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .deco-satellite { top: 100px; right: 5%; transform: rotate(15deg); }
+        .deco-tree { top: 400px; left: 2%; font-size: 1.5rem; }
+        .deco-compass { bottom: 150px; right: 2%; transform: rotate(-10deg); }
+        .deco-seedling { top: 750px; right: 8%; }
+
+        /* Section Headings with Integrated Icons */
+        .section-heading {
+            color: var(--primary-blue); 
+            font-size: 1.6rem; 
+            margin-bottom: 35px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-heading i {
+            color: var(--accent-green);
+            font-size: 1.4rem;
+        }
+        
+        /* Timeline Styles with Custom Milestones */
+        .timeline-section { margin: 60px 0; }
+        .timeline { position: relative; border-left: 3px dashed #cbd5e1; padding-left: 30px; margin-left: 15px; }
+        .timeline-item { position: relative; margin-bottom: 45px; }
+        
+        .timeline-badge {
+            position: absolute;
+            left: -44px;
+            top: 2px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background-color: var(--white);
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .time-period { font-size: 0.9rem; font-weight: 600; color: var(--accent-green); text-transform: uppercase; display: flex; align-items: center; gap: 5px; }
+        .job-title { font-size: 1.3rem; font-weight: 700; color: var(--text-dark); margin: 4px 0 6px 0; }
+        .company-name { font-size: 1rem; color: var(--text-muted); font-weight: 500; margin-bottom: 12px; }
+        .job-desc { color: var(--text-dark); font-size: 0.95rem; }
+        .job-desc li { margin-left: 20px; margin-top: 6px; }
+
+        /* Skills Layout */
+        .skills-section { margin: 60px 0; background: var(--bg-light); padding: 40px; border-radius: 12px; border: 1px dashed rgba(42,92,145,0.1); }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-top: 25px; }
+        .skill-category h4 { color: var(--primary-blue); font-size: 1.1rem; margin-bottom: 12px; font-weight: 600; border-bottom: 2px solid #cbd5e1; padding-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+        .skill-list { list-style: none; }
+        .skill-list li { font-size: 0.95rem; margin-bottom: 8px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+        .skill-list i { color: var(--accent-green); font-size: 0.85rem; }
+
+        @media (max-width: 768px) { .main-container { padding: 120px 5% 60px 5%; } .skills-section { padding: 25px; } .timeline { margin-left: 5px; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="../index.html" class="logo-frame">
+            <img src="../assets/logo.png" class="portfolio-logo" alt="Jyoti logo, home">
+        </a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../about/about.html" class="active" aria-current="page">About</a>
+            <a href="../projects/index.html">Projects</a>
+            <a href="../outreach/outreach.html">Outreach</a>
+            <a href="../blogs/blogs.html">Blogs</a>
+            <a href="../about/mentions.html">Mentions</a>
+            <a href="../index.html#contact">Contact</a>
+            <a href="../assets/resume.pdf" target="_blank">Resume</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        
+        <i class="fa-solid fa-satellite deco-icon deco-satellite"></i>
+        <i class="fa-solid fa-tree deco-icon deco-tree"></i>
+        <i class="fa-solid fa-compass deco-icon deco-compass"></i>
+        <i class="fa-solid fa-seedling deco-icon deco-seedling"></i>
+        
+        <section class="bio-section">
+            <h1 class="page-title">About Me <span style="font-size: 1.8rem; vertical-align: middle;">👋</span></h1>
+            <p class="about-text" style="font-size: 1.15rem; margin-bottom: 20px;">
+                I am a geospatial analyst passionate about sustainability and creating efficient workflows for remote sensing and GIS analysis. I enjoy solving real-world problems with spatial data and helping drive data-driven decision-making.
+            </p>
+            <p class="about-text" style="font-size: 1.1rem; color: var(--text-muted); line-height: 1.7;">
+                I embrace continuous learning, which enables me to gain new skills and adapt to dynamic environments rapidly. Ultimately, my goal is to channel my background and skills into building a resilient and sustainable world that safeguards all the living beings of this beautiful planet.
+            </p>
+        </section>
+
+        <section class="timeline-section">
+            <h2 class="section-heading"><i class="fa-solid fa-route"></i> Professional Journey</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <div class="timeline-badge"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="time-period"><i class="fa-regular fa-calendar-days"></i> Sept 2021 - Present</div>
+                    <div class="job-title">Senior Program Associate / Program Associate</div>
+                    <div class="company-name">World Resources Institute (WRI) India</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li>Spearheaded geospatial and climate analytics initiatives across state and city-level sustainability projects.</li>
+                            <li>Produced high-precision thematic maps, translating complex spatial datasets into actionable insights across 6 Indian cities.</li>
+                            <li>Conducted large-scale spatial data validation and QA/QC assessments for prominent institutional stakeholders like NITI Aayog.</li>
+                            <li>Automated complex remote sensing and environmental monitoring workflows using Python and Google Earth Engine.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="time-period"><i class="fa-regular fa-calendar-days"></i> July 2021 - March 2025</div>
+                    <div class="job-title">GIS Analyst (Part-Time Contract)</div>
+                    <div class="company-name">X, Alphabet</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li>Managed and monitored operational global spatial datasets while maintaining geospatial accuracy and consistency.</li>
+                            <li>Leveraged advanced remote sensing techniques to generate high-precision deployment insights.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+                    <div class="time-period"><i class="fa-regular fa-calendar-days"></i> March 2021 - June 2021</div>
+                    <div class="job-title">Climate Analytics Consultant (Contract)</div>
+                    <div class="company-name">International Center for Agricultural Research in Dry Areas (ICARDA)</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li>Developed a custom Google Earth Engine application for processing, visualization, and export of high-volume CMIP5 NEX-GDDP climate projection datasets.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="time-period"><i class="fa-regular fa-calendar-days"></i> 2018 - 2020</div>
+                    <div class="job-title">Master of Technology — Remote Sensing & GIS</div>
+                    <div class="company-name">National Institute of Technology, Karnataka, India</div>
+                    <div class="job-desc">
+                        <ul>
+                            <li>Graduated with a 9.43 CGPA. Developed custom workflows on Google Earth Engine which were recognized for best thesis nomination framework.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="skills-section">
+            <h2 class="section-heading"><i class="fa-solid fa-gears"></i> Technical Capabilities</h2>
+            <div class="skills-grid">
+                
+                <div class="skill-category">
+                    <h4><i class="fa-solid fa-map-location-dot"></i> GIS & Spatial Tools</h4>
+                    <ul class="skill-list">
+                        <li><i class="fa-solid fa-circle-check"></i> QGIS</li>
+                        <li><i class="fa-solid fa-circle-check"></i> ArcGIS Pro</li>
+                        <li><i class="fa-solid fa-circle-check"></i> SNAP / ERDAS Imagine</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h4><i class="fa-solid fa-code-branch"></i> Code & Automation</h4>
+                    <ul class="skill-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Python (GeoPandas, NumPy)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Google Earth Engine (GEE)</li>
+                        <li><i class="fa-solid fa-circle-check"></i> SQL Spatial Databases</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h4><i class="fa-solid fa-earth-asia"></i> Domain Focus</h4>
+                    <ul class="skill-list">
+                        <li><i class="fa-solid fa-circle-check"></i> Climate Risk Analytics</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Spatial Data Validation & QA/QC</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Urban Mapping & Sustainability</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-bottom" style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between;">
+            <span>© 2026 Jyoti. All rights reserved.</span>
+            <span>Designed with Code <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i></span>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>Climate Talks Delhi | Jyoti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+    
+    <style>
+        .main-container { padding: 140px 8% 80px 8%; max-width: 1100px; margin: 0 auto; position: relative; }
+        
+        /* --- BREADCRUMB NAVIGATION --- */
+        .breadcrumb { font-size: 0.9rem; margin-bottom: 20px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+        .breadcrumb a { color: var(--primary-blue); text-decoration: none; font-weight: 600; }
+        .breadcrumb a:hover { color: var(--accent-green); }
+
+        .page-title { font-size: 2.6rem; color: var(--primary-blue); margin-bottom: 10px; font-weight: 800; line-height: 1.2; }
+        .event-meta-stripe { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid #e2e8f0; }
+        .event-meta-stripe span { display: flex; align-items: center; gap: 6px; }
+        .event-meta-stripe i { color: var(--accent-green); }
+
+        /* --- DECORATIVE BACKGROUND ELEMENTS --- */
+        .deco-icon { position: absolute; color: rgba(110, 142, 34, 0.06); font-size: 2.5rem; z-index: -1; pointer-events: none; }
+        .deco-leaf { top: 130px; right: 5%; transform: rotate(15deg); }
+        .deco-microphone { bottom: 400px; left: 2%; transform: rotate(-10deg); }
+
+        /* --- TWO COLUMN OVERVIEW SECTION --- */
+        .event-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; margin-bottom: 60px; }
+        .event-body h2 { color: var(--primary-blue); font-size: 1.5rem; margin-bottom: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .event-body p { color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; font-size: 1rem; text-align: justify; }
+        
+        .takeaways-list { list-style: none; padding: 0; margin: 25px 0; }
+        .takeaways-list li { position: relative; padding-left: 28px; margin-bottom: 15px; color: var(--text-muted); line-height: 1.6; }
+        .takeaways-list li::before { content: "\f058"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 0; top: 2px; color: var(--accent-green); font-size: 1.1rem; }
+
+        /* --- SIDEBAR QUICK CARDS --- */
+        .event-sidebar { display: flex; flex-direction: column; gap: 25px; }
+        .sidebar-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; }
+        .sidebar-card h3 { font-size: 1.1rem; color: var(--primary-blue); margin-bottom: 12px; font-weight: 700; }
+        .sidebar-links { display: flex; flex-direction: column; gap: 12px; }
+        .sidebar-btn { display: inline-flex; align-items: center; gap: 8px; color: var(--primary-blue); text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: color 0.2s ease; }
+        .sidebar-btn:hover { color: var(--accent-green); }
+
+        /* --- MULTIMEDIA SECTIONS --- */
+        .section-heading { font-size: 1.6rem; color: var(--primary-blue); margin: 50px 0 20px 0; font-weight: 700; border-left: 4px solid var(--accent-green); padding-left: 12px; }
+        
+        /* Photo Gallery Grid */
+        .photo-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .gallery-item { position: relative; border-radius: 10px; overflow: hidden; height: 180px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid #e2e8f0; cursor: zoom-in; background: #f1f5f9; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        
+        /* Gallery Hover Overlay */
+        .gallery-item::after { content: "\f00e"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(42,92,145,0.4); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; opacity: 0; transition: opacity 0.3s ease; }
+        .gallery-item:hover::after { opacity: 1; }
+
+        /* --- LIGHTBOX MODAL --- */
+        .lightbox-modal { display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(15, 23, 42, 0.95); backdrop-filter: blur(8px); justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease; }
+        .lightbox-modal.active { display: flex; opacity: 1; }
+        .lightbox-content { max-width: 90%; max-height: 85%; object-fit: contain; border-radius: 6px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); transform: scale(0.95); transition: transform 0.3s ease; }
+        .lightbox-modal.active .lightbox-content { transform: scale(1); }
+        .lightbox-close { position: absolute; top: 30px; right: 40px; color: #f8fafc; font-size: 2.5rem; font-weight: 300; cursor: pointer; transition: color 0.2s ease; }
+        .lightbox-close:hover { color: var(--accent-green); }
+
+        @media (max-width: 768px) { 
+            .main-container { padding: 120px 5% 60px 5%; }
+            .event-layout { grid-template-columns: 1fr; gap: 30px; }
+            .page-title { font-size: 2rem; }
+            .lightbox-close { top: 20px; right: 25px; font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="../index.html" class="logo-frame">
+            <img src="../assets/logo.png" class="portfolio-logo" alt="Jyoti logo, home">
+        </a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../about/about.html">About</a>
+            <a href="../projects/index.html">Projects</a>
+            <a href="../outreach/outreach.html">Outreach</a>
+            <a href="../blogs/blogs.html">Blogs</a>
+            <a href="../about/mentions.html" class="active" aria-current="page">Mentions</a>
+            <a href="../index.html#contact">Contact</a>
+            <a href="../assets/resume.pdf" target="_blank">Resume</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        
+        <i class="fa-solid fa-leaf deco-icon deco-leaf"></i>
+        <i class="fa-solid fa-microphone-lines deco-icon deco-microphone"></i>
+        
+        <div class="breadcrumb">
+            <a href="../index.html">Home</a> <i class="fa-solid fa-chevron-right" style="font-size: 0.7rem;"></i> 
+            <a href="mentions.html">Mentions</a> <i class="fa-solid fa-chevron-right" style="font-size: 0.7rem;"></i> 
+            <span>Climate Talks Delhi</span>
+        </div>
+
+        <h1 class="page-title">Speaking at Climate Talks by Planet Pact</h1>
+        
+        <div class="event-meta-stripe">
+            <span><i class="fa-solid fa-calendar-days"></i> June 12th, 2026</span>
+            <span><i class="fa-solid fa-location-dot"></i> New Delhi, India</span>
+            <span><i class="fa-solid fa-layer-group"></i> Urban Climate Resilience</span>
+        </div>
+            
+        <div class="event-layout">
+            
+            <div class="event-body">
+                <h2><i class="fa-solid fa-earth-asia"></i> Setting the Scene for Resilient Cities</h2>
+                <p>I had the wonderful opportunity to participate as an invited speaker at the Delhi edition of Climate Talks, an initiative spearheaded by Planet Pact. The event brought together climate advocates, urban planners, and policy professionals focused on addressing cross-cutting environmental challenges across India's micro-urban centers.</p>
+                
+                <p>My presentation leaned heavily into data storytelling, examining how multi-criteria spatial modeling, advanced remote sensing datasets, and actionable geospatial frameworks can shape heat and emissions mitigation architectures. I highlighted empirical methodologies for identifying critical urban heat pockets and generating baseline insights capable of steering administrative policy decisions.</p>
+
+                <h2><i class="fa-solid fa-bullseye"></i> Core Discussion Takeaways</h2>
+                <ul class="takeaways-list">
+                    <li><strong>Spatial Modeling Frameworks:</strong> Demonstrating how localized multi-criteria analysis transforms raw environmental datasets into actionable urban heat mitigation maps.</li>
+                    <li><strong>Community & Policy Translation:</strong> bridging the gap between rigorous technical analytical metrics (such as UTCI grids and earth observations) and community-driven, public-facing narratives.</li>
+                    <li><strong>Micro-Urban Heat Challenges:</strong> Discussing tailored analytical pathways for developing adaptive strategies within dynamic, dense South Asian metropolitan corridors.</li>
+                </ul>
+            </div>
+
+            <div class="event-sidebar">
+                <div class="sidebar-card">
+                    <h3>Important Links</h3>
+                    <div class="sidebar-links">
+                        <a href="https://www.linkedin.com/posts/planet-pact_delhi-climatetalks-planetpact-activity-7466357930683113472-VSNm" class="sidebar-btn" target="_blank">
+                            <i class="fab fa-linkedin"></i> View Planet Pact Post
+                        </a>
+                        <a href="https://www.linkedin.com/posts/climatetalks-ugcPost-7471628460923449344-B6zh/?utm_source=share&utm_medium=member_desktop&rcm=ACoAACGfJIsBXwW-3cAgkRqbM6IZvHB0LtiNnGQ" class="sidebar-btn" target="_blank">
+                            <i class="fab fa-linkedin"></i> View Post-event Highlights by Planet Pact
+                        </a>
+                        <a href="https://www.linkedin.com/posts/shourya-kundra_climatetalks-urbangreening-climateadaptation-ugcPost-7471645294867177472-Pj-j/?utm_source=share&utm_medium=member_desktop&rcm=ACoAACGfJIsBXwW-3cAgkRqbM6IZvHB0LtiNnGQ" class="sidebar-btn" target="_blank">
+                            <i class="fab fa-linkedin"></i> View Key takeaways by Shourya Kundra
+                        </a>
+                        <a href="https://www.linkedin.com/posts/mishradevansh308_as-i-complete-two-years-of-my-university-ugcPost-7472132079875588097-91Rp/?utm_source=share&utm_medium=member_desktop&rcm=ACoAACGfJIsBXwW-3cAgkRqbM6IZvHB0LtiNnGQ" class="sidebar-btn" target="_blank">
+                            <i class="fab fa-linkedin"></i> View post by Devansh Mishra
+                        </a>
+                    </div>
+                </div>
+
+                <div class="sidebar-card" style="background: rgba(110, 142, 34, 0.05); border-color: rgba(110, 142, 34, 0.15);">
+                    <h3 style="color: var(--primary-blue);">Focus Domains</h3>
+                    <div style="font-size: 0.85rem; line-height: 1.6; color: var(--text-muted);">
+                        • Urban Heat Analysis<br>
+                        • Multi-Criteria GIS Join<br>
+                        • Climate Policy Planning<br>
+                        • Remote Sensing & GEE
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <h2 class="section-heading">Event Gallery</h2>
+        <div class="photo-gallery">
+            <div class="gallery-item">
+                <img src="images/8a_Group.webp" alt="Photo 1" onerror="this.src='images/PP_invite.webp';">
+            </div>
+            <div class="gallery-item">
+                <img src="images/8b_Speaker1.webp" alt="Photo 2" onerror="this.src='images/heat_stress_panel.webp';">
+            </div>
+            <div class="gallery-item">
+                <img src="images/8c_Speaker2.webp" alt="Photo 3" onerror="this.style.display='none';">
+            </div>
+            <div class="gallery-item">
+                <img src="images/8d_Room.webp" alt="Photo 4" onerror="this.style.display='none';">
+            </div>
+            <div class="gallery-item">
+                <img src="images/8e_Mixer.webp" alt="Photo 5" onerror="this.style.display='none';">
+            </div>
+            <div class="gallery-item">
+                <img src="images/8f_Post_discussion.webp" alt="Photo 6" onerror="this.style.display='none';">
+            </div>
+        </div>
+
+    </main>
+
+    <div class="lightbox-modal" id="lightboxModal">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img class="lightbox-content" id="lightboxTargetImg" src="" alt="Maximized View">
+    </div>
+
+    <footer>
+        <div class="footer-bottom" style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between;">
+            <span>© 2026 Jyoti. All rights reserved.</span>
+            <span>Designed with Code <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i></span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById("lightboxModal");
+            const targetImg = document.getElementById("lightboxTargetImg");
+            const closeBtn = document.getElementById("lightboxClose");
+            const galleryItems = document.querySelectorAll(".gallery-item");
+
+            // Open full-screen lightbox when any image card item is clicked
+            galleryItems.forEach(item => {
+                item.addEventListener("click", () => {
+                    const img = item.querySelector("img");
+                    if (img && img.style.display !== 'none') {
+                        targetImg.src = img.src;
+                        targetImg.alt = img.alt;
+                        modal.classList.add("active");
+                        document.body.style.overflow = "hidden"; // Block page content scroll
+                    }
+                });
+            });
+
+            const closeModal = () => {
+                modal.classList.remove("active");
+                document.body.style.overflow = ""; // Restore page scroll
+                setTimeout(() => { targetImg.src = ""; }, 300);
+            };
+
+            closeBtn.addEventListener("click", closeModal);
+            
+            // Close if background blurred lens mask area is clicked
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+
+            // Close via escape key
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && modal.classList.contains("active")) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+    <script src="../assets/site.js"></script>
+</body>
+</html>

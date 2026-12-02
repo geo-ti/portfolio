@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>Mapping Nightlights using QGIS and GEE | Jyoti</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header>
+        <a href="../index.html" class="logo-frame">
+            <img src="../assets/logo.png" class="portfolio-logo" alt="Jyoti logo, home">
+        </a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../about/about.html">About</a>
+            <a href="../projects/index.html">Projects</a>
+            <a href="../outreach/outreach.html">Outreach</a>
+            <a href="../blogs/blogs.html" class="active" aria-current="page">Blogs</a>
+            <a href="../about/mentions.html">Mentions</a>
+            <a href="../index.html#contact">Contact</a>
+            <a href="../assets/resume.pdf" target="_blank">Resume</a>
+        </nav>
+    </header>
+
+    <main class="main-container narrow">
+        <a href="blogs.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> All blogs</a>
+        <h1 class="page-title">Blog: Mapping Nightlights using QGIS and GEE</h1>
+        <p class="page-subtitle"><i>19th February 2026</i></p>
+
+        <nav class="internal-nav" aria-label="On this page">
+            <ul>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#data">Nightlights Data</a></li>
+                <li><a href="#gee_plugin">GEE plugin in QGIS</a></li>
+                <li><a href="#processing">Processing</a></li>
+                <li><a href="#output">Final Outcome</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+        </nav>
+
+        <div class="figure">
+            <a class="figure-media" href="images/2_ntl_thumbnail.webp" data-lightbox="images/2_ntl_thumbnail.webp"><img src="images/2_ntl_thumbnail.webp" alt="A generic vector illustration of a person building a portfolio on a computer."></a>
+            <p class="figure-caption"><i>An RGB image of nighlights showing parts of Europe, the Gulf Region, Africa, and Asia. </i></p>
+        </div>
+
+<section class="content-section" id="introduction">
+
+<h2>A semi-automated workflow to map RGB image of nightlights from GEE in QGIS</h2>
+<p>Long before I even ventured into the world of geoinformatics, I stumbled across one image on the web claiming to show India during Diwali. It wasn't until my masters, when I finally encountered satellite-derived nighlights, that I realised what I had actually been looking at. That one viral image has still stayed with me as a reminder of how important it is to question the information we consume. </p>
+<p>Nightlight datasets are widely considered among the most important tools for correlating urban sprawl with economy. While they come with limitations - a topic for another day - they offer incredible insights when processed correctly. In this blog, I will focus on leveraging the power of Google Earth Engine, Python and QGIS to map an a multi-temporal RGB image of nighlights for India.</p>
+
+</section>
+<section class="content-section" id="data">
+
+<h2>Nightlights Data</h2>
+<p>The nightlight (NTL) data from the Defense Meteorological Satellite Program (DMSP) - Operational Linescan System (OLS) and Visible Infrared Imaging Radiometer Suite (VIIRS) have long been our primary sources for measuring anthropological activities at various scales. For years, DMSP served as the main source of our nighttime footprint, but its spatial and radiometric resolution made it difficult to use for detailed analysis. VIIRS eventually solved many of these issues reducing the over-glow effects and offering better spatial clarity at local scale.</p>
+<p>Because these two sensors capture light differently and cover different time-periods, it is important to have a normalized nighlight dataset if we want to look at long-term trends. This has been enabled by Harmonized Global Night Time Lights dataset, which provides a continuous record from 1992 to 2021. A major advantage is that this dataset is available through the <a href="https://gee-community-catalog.org/">GEE community catalog</a> which means you can call it into your GEE script just like any standard dataset from the official <a href="https://developers.google.com/earth-engine/datasets">GEE catalog</a>.</p>
+</section>
+<section class="content-section" id="gee_plugin">
+
+<h2>GEE plugin in QGIS</h2>
+<p>While GEE is powerful on its own, sometimes you need support of local GIS tool which provides specialized cartography. GEE plugin for QGIS provides this functionality without having to first process and extract data from GEE and then importing in QGIS to make maps.</p>
+<h3>What is the GEE plugin?</h3>
+<p>Created by the community (originally by Gennadii Donchyts), this plugin lets you leverage the cloud-based power of Earth Engine within your local desktop environment of QGIS. It allows you to run GEE python API directly within QGIS, bringing massive sized satellite data into your QGIS map canvas without having to download a single file. </p>
+<p>One cautionary note - it is best practice to design your GEE scripts so that all the heavy processing happens in the cloud, bringing only the final result into QGIS. This is because the imported layer acts as an RGB visualization rather than a raw data layer; you won't be able to perform any pixel-based analysis on it as you would with a raw, multi-band GeoTIFF.</p>
+<h3>How to use the plugin in QGIS</h3>
+<ul>
+<li><b>Installation:</b> You can find it by going to <code>Plugins -&gt; Manage and Install Plugins</code> and searching for Google Earth Engine.</li>
+<li><b>Authentication:</b> After installation, follow on-screen instructions to authenticate your GEE account.</li>
+<li><b>Execution:</b> Now you can open QGIS python console and paste your GEE script.  Here, you would need to use python syntax to write your GEE commands.</li>
+</ul>
+<p>Now we are ready to import and process nighlights and then export it as a high resolution map!</p>
+
+</section>
+<section class="content-section" id="processing">
+
+<h2>Processing Nighlights</h2>
+<h3>Setting the Canvas</h3>
+<p>Before I start python scripting in QGIS, I set the basemap to dark-mode aesthetics as nightlights naturally pop best against a dark background. I import the national boundary of India and visualize it using Inverted Polygon Symbology to create a focused effect making India stand out compared to the neighbouring countries.</p>
+<div class="figure"><a class="figure-media" data-lightbox="images/2_ntl_blog_1.webp" href="images/2_ntl_blog_1.webp"><img alt="Setting the basemap" loading="lazy" src="images/2_ntl_blog_1.webp"/></a><p class="figure-caption">A screenshot of the dark-themed basemap</p></div>
+<h3>Python scripting</h3>
+<div class="figure"><a class="figure-media" data-lightbox="images/2_ntl_blog_2.webp" href="images/2_ntl_blog_2.webp"><img alt="" loading="lazy" src="images/2_ntl_blog_2.webp"/></a><p class="figure-caption">Screenshot showing where to enable Python Console from</p></div>
+<p>Now I open the python console by going to <code>Plugins &gt; Python Console</code> to start writing the script that does the following:</p>
+<ul>
+<li><b>Importing essential libraries:</b>
+<p>-<code>os</code>: Manages operating system tasks like defining the working folder.</p>
+<p>-<code>ee</code>: The earth engine library that allows you to access the collections from Google Earth Engine Catalog and GEE community catalog datasets.</p>
+<p>-<code>from ee_plugin import Map</code>: This allows us to take the result from GEE using <code>Map.addLayer()</code>and paint it as an RGB image onto the QGIS map canvas.</p>
+</li>
+<li><b>Creating RGB composite:</b>
+<p>By assigning different years to the Red, Green and Blue channels, we can visualize the decades of change in a single image. I have used <code>ee.Image.cat()</code>to stack three specific years:</p>
+<p>- Red: 2020</p>
+<p>- Green: 2010</p>
+<p>- Blue: 2000</p>
+<p>I chose Red for 2020 because it helps make the latest developments most prominent.</p>
+</li>
+<li><b>Setting visualization parameters and adding to QGIS canvas:</b>
+<p>I have used <code>Map.addLayer()</code>to bring the final image to the QGIS canvas after setting up the specific visualization parameters.</p></li>
+</ul>
+<p>Find the full script that I used to incoporate the GEE workflow in QGIS below:</p>
+<div class="code-snippet">
+<button class="copy-btn" onclick="copyCode(this)">
+<i class="far fa-copy"></i> Copy</button>
+<pre><code>
+import ee
+import os
+from ee_plugin import Map
+
+home_dir = os.path.join(os.path.expanduser('~'))
+
+# 1. Load the Harmonized Nightlights Dataset
+dmsp = ee.ImageCollection("projects/sat-io/open-datasets/Harmonized_NTL/dmsp")
+viirs = ee.ImageCollection("projects/sat-io/open-datasets/Harmonized_NTL/viirs")
+ntl_col = dmsp.merge(viirs)
+
+# 2. Select images for RGB channels
+img_2000 = ntl_col.filterDate('2000-01-01', '2000-12-31').first()
+img_2010 = ntl_col.filterDate('2010-01-01', '2010-12-31').first()
+img_2020 = ntl_col.filterDate('2020-01-01', '2020-12-31').first()
+
+# 3. Create the RGB Composite
+# Order: Red (2020), Green (2010), Blue (2000)
+rgb_composite = ee.Image.cat([img_2020, img_2010, img_2000])
+
+# 4. Define Visualization Parameters
+composite_vis_params = {
+    'min': 7,
+    'max': 55,
+    'gamma': 1.5
+}
+
+# 5. Add the result to the QGIS Canvas
+Map.addLayer(rgb_composite, composite_vis_params, 'layer')
+
+                        </code></pre>
+</div>
+<div class="figure"><a class="figure-media" data-lightbox="images/2_ntl_blog_3.webp" href="images/2_ntl_blog_3.webp"><img alt="" loading="lazy" src="images/2_ntl_blog_3.webp"/></a><p class="figure-caption">Screenshot showing code snippet pasted in python console in QGIS</p></div>
+</section>
+<section class="content-section" id="output">
+
+<h2>Final Outcome</h2>
+<p>Once I run the script through the Python console, the new nightlight layer appears in the map canvas. By default, QGIS adds new layers to the top, so I manually shift the nightlight layer below my national boundary layer. This reordering ensures the lights are perfectly framed within the borders of India.</p>
+<div class="figure"><a class="figure-media" data-lightbox="images/2_ntl_blog_4.webp" href="images/2_ntl_blog_4.webp"><img alt="" loading="lazy" src="images/2_ntl_blog_4.webp"/></a><p class="figure-caption">Screenshot showing layer added above the national boundary after running the code</p></div>
+<p>We can move into the Map layout view after ensuring the layers are in the correct order. Here, I have added the remaining map elements like a legend, scale bar, and title. The finished product looks like this:</p>
+
+<div class="figure"><a class="figure-media" data-lightbox="images/2_ntl_10min_map.webp" href="images/2_ntl_10min_map.webp"><img alt="" loading="lazy" src="images/2_ntl_10min_map.webp"/></a><p class="figure-caption">Final map after adding Title, Subtitle, Data Source and RGB triangle as legend</p></div>
+</section>
+<section class="content-section" id="conclusion">
+
+<h2>Conclusion</h2>
+<p>This workflow is an example of how we can integrate different GIS tools to increase efficiency. By combining the raw processing power of Google Earth Engine with the design flexibility of QGIS, we get the best of both worlds to create maps that are both accurate and visually compelling.</p>
+<p><i>Thank you for reading through this post. Please feel free to share any feedback or comments with me on this piece by emailing at <a href="mailto:jyoti9412nitk@gmail.com">jyoti9412nitk@gmail.com.</a></i></p>
+
+</section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h4>JYOTI</h4>
+                <p style="color: #64748b; font-size: 0.85rem; margin-top: 4px;">Geospatial Analysis | Remote Sensing | Cartography | Urban Sustainability</p>
+            </div>
+
+            <div class="footer-links-group">
+                <h5>Connect</h5>
+                <a href="mailto:jyoti9412nitk@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/jyotisingh26/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/geo-ti" target="_blank">GitHub</a>
+            </div>
+
+            <div class="footer-links-group">
+                <h5>Social Outreach</h5>
+                <a href="https://www.instagram.com/geo.ti.maps" target="_blank">Instagram</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Jyoti. All rights reserved.</span>
+            <span>Designed with Code <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i></span>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js"></script>
+</body>
+</html>
