@@ -22,8 +22,8 @@
             <a href="../outreach/outreach.html">Outreach</a>
             <a href="../blogs/blogs.html" class="active" aria-current="page">Blogs</a>
             <a href="../about/mentions.html">Mentions</a>
-            <a href="../index.html#contact">Contact</a>
-            <a href="../assets/resume.pdf" target="_blank">Resume</a>
+            <a href="#contact">Contact</a>
+            <a href="../assets/Jyoti_CV.pdf" target="_blank">Resume</a>
         </nav>
     </header>
 
@@ -45,21 +45,21 @@
 
         <div class="figure">
             <a class="figure-media" href="images/2_ntl_thumbnail.webp" data-lightbox="images/2_ntl_thumbnail.webp"><img src="images/2_ntl_thumbnail.webp" alt="A generic vector illustration of a person building a portfolio on a computer."></a>
-            <p class="figure-caption"><i>An RGB image of nighlights showing parts of Europe, the Gulf Region, Africa, and Asia. </i></p>
+            <p class="figure-caption"><i>An RGB image of nightlights showing parts of Europe, the Gulf Region, Africa, and Asia. </i></p>
         </div>
 
 <section class="content-section" id="introduction">
 
 <h2>A semi-automated workflow to map RGB image of nightlights from GEE in QGIS</h2>
-<p>Long before I even ventured into the world of geoinformatics, I stumbled across one image on the web claiming to show India during Diwali. It wasn't until my masters, when I finally encountered satellite-derived nighlights, that I realised what I had actually been looking at. That one viral image has still stayed with me as a reminder of how important it is to question the information we consume. </p>
-<p>Nightlight datasets are widely considered among the most important tools for correlating urban sprawl with economy. While they come with limitations - a topic for another day - they offer incredible insights when processed correctly. In this blog, I will focus on leveraging the power of Google Earth Engine, Python and QGIS to map an a multi-temporal RGB image of nighlights for India.</p>
+<p>Long before I even ventured into the world of geoinformatics, I stumbled across one image on the web claiming to show India during Diwali. It wasn't until my masters, when I finally encountered satellite-derived nightlights, that I realised what I had actually been looking at. That one viral image has still stayed with me as a reminder of how important it is to question the information we consume. </p>
+<p>Nightlight datasets are widely considered among the most important tools for correlating urban sprawl with economy. While they come with limitations - a topic for another day - they offer incredible insights when processed correctly. In this blog, I will focus on leveraging the power of Google Earth Engine, Python and QGIS to map a multi-temporal RGB image of nightlights for India.</p>
 
 </section>
 <section class="content-section" id="data">
 
 <h2>Nightlights Data</h2>
-<p>The nightlight (NTL) data from the Defense Meteorological Satellite Program (DMSP) - Operational Linescan System (OLS) and Visible Infrared Imaging Radiometer Suite (VIIRS) have long been our primary sources for measuring anthropological activities at various scales. For years, DMSP served as the main source of our nighttime footprint, but its spatial and radiometric resolution made it difficult to use for detailed analysis. VIIRS eventually solved many of these issues reducing the over-glow effects and offering better spatial clarity at local scale.</p>
-<p>Because these two sensors capture light differently and cover different time-periods, it is important to have a normalized nighlight dataset if we want to look at long-term trends. This has been enabled by Harmonized Global Night Time Lights dataset, which provides a continuous record from 1992 to 2021. A major advantage is that this dataset is available through the <a href="https://gee-community-catalog.org/">GEE community catalog</a> which means you can call it into your GEE script just like any standard dataset from the official <a href="https://developers.google.com/earth-engine/datasets">GEE catalog</a>.</p>
+<p>The nightlight (NTL) data from the Defense Meteorological Satellite Program (DMSP) - Operational Linescan System (OLS) and Visible Infrared Imaging Radiometer Suite (VIIRS) have long been our primary sources for measuring human activities at various scales. For years, DMSP served as the main source of our nighttime footprint, but its spatial and radiometric resolution made it difficult to use for detailed analysis. VIIRS eventually solved many of these issues reducing the over-glow effects and offering better spatial clarity at local scale.</p>
+<p>Because these two sensors capture light differently and cover different time-periods, it is important to have a normalized nightlight dataset if we want to look at long-term trends. This has been enabled by Harmonized Global Night Time Lights dataset, which provides a continuous record from 1992 to 2021. A major advantage is that this dataset is available through the <a href="https://gee-community-catalog.org/">GEE community catalog</a> which means you can call it into your GEE script just like any standard dataset from the official <a href="https://developers.google.com/earth-engine/datasets">GEE catalog</a>.</p>
 </section>
 <section class="content-section" id="gee_plugin">
 
@@ -74,12 +74,12 @@
 <li><b>Authentication:</b> After installation, follow on-screen instructions to authenticate your GEE account.</li>
 <li><b>Execution:</b> Now you can open QGIS python console and paste your GEE script.  Here, you would need to use python syntax to write your GEE commands.</li>
 </ul>
-<p>Now we are ready to import and process nighlights and then export it as a high resolution map!</p>
+<p>Now we are ready to import and process nightlights and then export it as a high resolution map!</p>
 
 </section>
 <section class="content-section" id="processing">
 
-<h2>Processing Nighlights</h2>
+<h2>Processing Nightlights</h2>
 <h3>Setting the Canvas</h3>
 <p>Before I start python scripting in QGIS, I set the basemap to dark-mode aesthetics as nightlights naturally pop best against a dark background. I import the national boundary of India and visualize it using Inverted Polygon Symbology to create a focused effect making India stand out compared to the neighbouring countries.</p>
 <div class="figure"><a class="figure-media" data-lightbox="images/2_ntl_blog_1.webp" href="images/2_ntl_blog_1.webp"><img alt="Setting the basemap" loading="lazy" src="images/2_ntl_blog_1.webp"/></a><p class="figure-caption">A screenshot of the dark-themed basemap</p></div>
@@ -102,7 +102,7 @@
 <li><b>Setting visualization parameters and adding to QGIS canvas:</b>
 <p>I have used <code>Map.addLayer()</code>to bring the final image to the QGIS canvas after setting up the specific visualization parameters.</p></li>
 </ul>
-<p>Find the full script that I used to incoporate the GEE workflow in QGIS below:</p>
+<p>Find the full script that I used to incorporate the GEE workflow in QGIS below:</p>
 <div class="code-snippet">
 <button class="copy-btn" onclick="copyCode(this)">
 <i class="far fa-copy"></i> Copy</button>
@@ -154,7 +154,7 @@ Map.addLayer(rgb_composite, composite_vis_params, 'layer')
 
 <h2>Conclusion</h2>
 <p>This workflow is an example of how we can integrate different GIS tools to increase efficiency. By combining the raw processing power of Google Earth Engine with the design flexibility of QGIS, we get the best of both worlds to create maps that are both accurate and visually compelling.</p>
-<p><i>Thank you for reading through this post. Please feel free to share any feedback or comments with me on this piece by emailing at <a href="mailto:jyoti9412nitk@gmail.com">jyoti9412nitk@gmail.com.</a></i></p>
+<p><i>Thank you for reading through this post. Please feel free to share any feedback or comments with me on this piece by emailing me at <a href="mailto:jyoti9412nitk@gmail.com">jyoti9412nitk@gmail.com.</a></i></p>
 
 </section>
     </main>
@@ -176,12 +176,12 @@ Map.addLayer(rgb_composite, composite_vis_params, 'layer')
             <div class="footer-links-group">
                 <h5>Social Outreach</h5>
                 <a href="https://www.instagram.com/geo.ti.maps" target="_blank">Instagram</a>
+                <a href="https://x.com/geo_tei" target="_blank">X</a>
             </div>
         </div>
 
         <div class="footer-bottom">
             <span>&copy; 2026 Jyoti. All rights reserved.</span>
-            <span>Designed with Code <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i></span>
         </div>
     </footer>
 

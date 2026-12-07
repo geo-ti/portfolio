@@ -74,7 +74,6 @@ nav a:hover {
 /* --- HERO VIEW SECTION --- */
 .hero-section {
     padding: 140px 8% 80px 8%;
-    min-height: 85vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -95,33 +94,8 @@ nav a:hover {
     font-size: 1.2rem;
     color: var(--text-muted);
     font-weight: 400;
-    margin-bottom: 45px;
+    margin-bottom: 0;
     max-width: 700px;
-}
-
-/* Featured Works Rows */
-.featured-row {
-    display: flex;
-    gap: 20px;
-    width: 100%;
-    max-width: 1100px;
-    margin-top: 20px;
-}
-
-.featured-placeholder {
-    flex: 1;
-    background-color: var(--bg-light);
-    border: 1px dashed #cbd5e1;
-    border-radius: 8px;
-    padding: 40px 20px;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    transition: var(--transition);
-}
-
-.featured-placeholder:hover {
-    border-color: var(--primary-blue);
-    background-color: rgba(42,92,145,0.02);
 }
 
 /* --- ABOUT ME SECTION --- */
@@ -217,7 +191,8 @@ nav a:hover {
     background: var(--white);
     border: 1px solid #e2e8f0;
     border-radius: 10px;
-    padding: 30px 25px;
+    padding: 0;
+    overflow: hidden;
     text-align: left;
     text-decoration: none;
     color: var(--text-dark);
@@ -232,6 +207,25 @@ nav a:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 20px rgba(42,92,145,0.06);
     border-color: rgba(42,92,145,0.2);
+}
+
+.card-thumb {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-bottom: 1px solid #e2e8f0;
+    transition: transform 0.4s ease;
+}
+
+.portfolio-card:hover .card-thumb {
+    transform: scale(1.05);
+}
+
+.card-body {
+    padding: 22px 25px 28px;
+    flex: 1;
 }
 
 .card-title {
@@ -299,7 +293,8 @@ footer {
     max-width: 1100px;
     margin: 0 auto;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    text-align: center;
     color: #64748b;
     font-size: 0.8rem;
 }
@@ -310,7 +305,6 @@ footer {
     header > nav { display: none; }
     .hero-section { padding: 120px 5% 60px 5%; }
     .hero-title { font-size: 2.2rem; }
-    .featured-row { flex-direction: column; }
     .about-section { padding: 60px 5%; }
     .about-container { flex-direction: column; text-align: center; gap: 30px; }
     .about-vision { border-left: none; border-top: 2px solid var(--accent-green); padding: 15px 0 0 0; }
@@ -369,6 +363,18 @@ img, video { max-width: 100%; }
 .page-intro p { font-size: 1.05rem; color: var(--text-dark); line-height: 1.7; margin-bottom: 16px; }
 .page-intro { margin-bottom: 45px; }
 .section-heading { font-size: 1.6rem; color: var(--primary-blue); margin: 10px 0 25px 0; font-weight: 700; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+/* --- Outreach page: section jump links and section breaks --- */
+.section-jump { display: flex; flex-wrap: wrap; gap: 12px; margin: -15px 0 50px 0; }
+.section-jump a { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid #e2e8f0; border-radius: 999px; background: var(--white); color: var(--primary-blue); font-size: 0.92rem; font-weight: 600; text-decoration: none; transition: var(--transition); }
+.section-jump a:hover { border-color: var(--primary-blue); background: #f1f6fb; transform: translateY(-1px); }
+.section-jump .count, .outreach-section .section-heading .count { display: inline-block; min-width: 1.6em; padding: 1px 8px; border-radius: 999px; background: #eef3e2; color: var(--accent-green); font-size: 0.78rem; font-weight: 700; text-align: center; }
+.outreach-section .section-heading .count { font-size: 0.85rem; vertical-align: middle; margin-left: 6px; }
+.outreach-section { scroll-margin-top: 100px; }
+.outreach-section + .outreach-section { margin-top: 70px; padding-top: 50px; border-top: 1px solid #e2e8f0; }
+.outreach-section .section-heading { border-bottom: none; padding-bottom: 0; margin-bottom: 8px; }
+.section-intro { font-size: 1rem; color: var(--text-muted); line-height: 1.6; margin: 0 0 28px 0; max-width: 780px; }
+.section-intro.page-intro p { font-size: 1rem; color: var(--text-muted); margin-bottom: 0; }
+
 .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 600; color: var(--primary-blue); text-decoration: none; margin-bottom: 20px; }
 .back-link:hover { color: var(--accent-green); }
 
@@ -541,6 +547,8 @@ a.blog-media-wrapper { cursor: pointer; }
 .content-section li { font-size: 1rem; color: var(--text-dark); line-height: 1.7; margin-bottom: 10px; }
 .content-section b, .content-section strong { color: var(--primary-blue); }
 .content-section a { color: var(--primary-blue); }
+.content-section a.btn-more,
+.content-section a.btn-more:hover { color: var(--white); text-decoration: none; }
 .content-section code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
 
 .figure { margin: 28px 0; text-align: center; }
@@ -588,28 +596,6 @@ a.blog-media-wrapper { cursor: pointer; }
 .copy-btn:hover { background-color: var(--primary-blue); border-color: var(--primary-blue); color: white; }
 .copy-btn.copied { background-color: var(--accent-green); border-color: var(--accent-green); color: white; }
 
-/* --- Homepage featured work --- */
-.featured-card {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    text-decoration: none;
-    color: var(--text-dark);
-    background: var(--white);
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-    transition: var(--transition);
-}
-.featured-card:hover { transform: translateY(-4px); box-shadow: 0 12px 20px rgba(42,92,145,0.08); border-color: rgba(42,92,145,0.2); }
-.featured-card img, .featured-card video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: #f8fafc; }
-.featured-card .featured-body { padding: 16px 18px 18px 18px; }
-.featured-card .featured-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--accent-green); font-weight: 700; }
-.featured-card .featured-title { font-size: 1.05rem; color: var(--primary-blue); font-weight: 600; margin-top: 4px; line-height: 1.4; }
-
 @media (max-width: 768px) {
     .main-container { padding: 110px 5% 60px 5%; }
     .page-title { font-size: 2rem; }
@@ -618,8 +604,27 @@ a.blog-media-wrapper { cursor: pointer; }
     .footer-bottom { flex-direction: column; gap: 8px; }
 }
 
+/* --- Projects page: equal-height cards, same image size --- */
+.card-grid.project-grid { align-items: stretch; }
+.project-grid .blog-media-wrapper { aspect-ratio: 4 / 3; }
+.project-grid .blog-media-wrapper img { height: 100%; max-height: none; object-fit: cover; object-position: center; }
+
 /* --- Map galleries: whole map visible, tidy rows --- */
 .gallery .blog-media-wrapper { aspect-ratio: 4 / 3; }
 .gallery .blog-media-wrapper img,
 .gallery .blog-media-wrapper video { width: 100%; height: 100%; max-height: none; object-fit: contain; }
 .card-grid.gallery { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; }
+
+/* --- Outreach page: same column width, image size and card height in every section --- */
+.outreach-section .card-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; align-items: stretch; }
+.outreach-section .blog-media-wrapper { aspect-ratio: 4 / 3; }
+.outreach-section .card-grid:not(.gallery) .blog-media-wrapper img,
+.outreach-section .card-grid:not(.gallery) .blog-media-wrapper video { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+
+/* --- Back to top button (added by assets/site.js) --- */
+.back-to-top { position: fixed; right: 24px; bottom: 24px; z-index: 900; width: 46px; height: 46px; border: none; border-radius: 50%; background: var(--primary-blue); color: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 6px 16px rgba(42,92,145,0.25); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s, background-color 0.2s ease; }
+.back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.back-to-top:hover { background: #1e436b; }
+.back-to-top:focus-visible { outline: 3px solid var(--accent-green); outline-offset: 3px; }
+@media (max-width: 600px) { .back-to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; } }
+@media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }

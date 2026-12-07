@@ -173,6 +173,12 @@
             .lightbox-close { top: 20px; right: 25px; font-size: 2rem; }
             .feature-links-group { gap: 12px; }
         }
+        /* --- Even grid: same image size and card height in every row --- */
+        .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; align-items: stretch; column-count: initial; }
+        .features-grid .feature-card { margin-bottom: 0; }
+        .feature-image-wrapper { aspect-ratio: 4 / 3; max-height: none; }
+        .feature-image-wrapper img { height: 100%; max-height: none; object-fit: cover; object-position: center top; }
+        @media (max-width: 850px) { .features-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -189,8 +195,8 @@
             <a href="../outreach/outreach.html">Outreach</a>
             <a href="../blogs/blogs.html">Blogs</a>
             <a href="../about/mentions.html" class="active" aria-current="page">Mentions</a>
-            <a href="../index.html#contact">Contact</a>
-            <a href="../assets/resume.pdf" target="_blank">Resume</a>
+            <a href="#contact">Contact</a>
+            <a href="../assets/Jyoti_CV.pdf" target="_blank">Resume</a>
         </nav>
     </header>
 
@@ -279,12 +285,12 @@
 
             <div class="feature-card">
                 <div class="feature-image-wrapper">
-                    <img src="images/1_IEEE_BestThesis.webp" alt="IEEE GRSS Certificate Illustration">
+                    <img src="images/1_IEEE_BestThesis.webp" alt="IEEE-GRSS Kerala Chapter Certificate of Appreciation presented to Jyoti">
                 </div>
                 <div class="feature-content">
                     <div class="feature-meta"><i class="fa-solid fa-award"></i> Academic Honor</div>
-                    <h3 class="feature-title">IEEE-GRSS Best Thesis Nomination</h3>
-                    <p class="feature-text">Nominated for the best thesis award framework by the IEEE Geoscience and Remote Sensing Society (Kerala Chapter) for innovative research in semi-automated built-up extraction on Google Earth Engine.</p>
+                    <h3 class="feature-title">IEEE-GRSS Certificate of Appreciation, Best Thesis Awards 2020</h3>
+                    <p class="feature-text">Awarded a Certificate of Appreciation by the IEEE Geoscience and Remote Sensing Society (Kerala Chapter) as a strong contender for the Best Masters Thesis Award 2020, for my M.Tech thesis on semi-automated extraction of built-up characteristics on Google Earth Engine.</p>
                     <div class="feature-links-group">
                         <span class="feature-btn" style="color: var(--text-muted); cursor: default;"><i class="fa-solid fa-certificate"></i> Certificate Issued</span>
                     </div>
@@ -316,12 +322,12 @@
             <div class="footer-links-group">
                 <h5>Social Outreach</h5>
                 <a href="https://www.instagram.com/geo.ti.maps" target="_blank">Instagram</a>
+                <a href="https://x.com/geo_tei" target="_blank">X</a>
             </div>
         </div>
         
         <div class="footer-bottom">
             <span>© 2026 Jyoti. All rights reserved.</span>
-            <span>Designed with Code <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i></span>
         </div>
     </footer>
 

@@ -182,6 +182,12 @@
             .blog-links-group { gap: 12px; }
             .lightbox-close { top: 20px; right: 25px; font-size: 2rem; }
         }
+        /* --- Even grid: same image size and card height in every row --- */
+        .blog-grid { align-items: stretch; }
+        .blog-grid .blog-card { display: flex; margin-bottom: 0; }
+        .blog-grid .blog-media-wrapper { aspect-ratio: 4 / 3; }
+        .blog-grid .blog-media-wrapper img,
+        .blog-grid .blog-media-wrapper video { width: 100%; height: 100%; max-height: none; object-fit: cover; object-position: center top; }
     </style>
 </head>
 <body>
@@ -198,8 +204,8 @@
             <a href="../outreach/outreach.html">Outreach</a>
             <a href="../blogs/blogs.html" class="active" aria-current="page">Blogs</a>
             <a href="../about/mentions.html">Mentions</a>
-            <a href="../index.html#contact">Contact</a>
-            <a href="../assets/resume.pdf" target="_blank">Resume</a>
+            <a href="#contact">Contact</a>
+            <a href="../assets/Jyoti_CV.pdf" target="_blank">Resume</a>
         </nav>
     </header>
 
@@ -211,18 +217,18 @@
         <h1 class="page-title">Blogs</h1>
         <p class="page-subtitle">Technical writing, workflows, tutorials, and deep-dives into cloud computing, geospatial engineering, and data design solutions.</p>
             
-        <div class="blogs-masonry">
+        <div class="card-grid blog-grid">
             
             <div class="blog-card">
                 <div class="blog-media-wrapper">
-                    <img src="images/4_Migration.webp" alt="How I Built My Portfolio Screenshot">
+                    <img src="images/4_Migration.webp" alt="Map of destinations favoured for work opportunities in Tamil Nadu">
                 </div>
                 <div class="blog-content">
                     <!-- <div class="blog-meta"><i class="fa-solid fa-code"></i> Data Storytelling</div> -->
                     <h3 class="blog-title">Every Map is a Story: From QGIS to Social Media</h3>
-                    <p class="blog-text">A transparent architectural breakdown detailing the integration of geographic ideas, clean interactive designs, and custom responsive CSS blocks to build an impactful online web mapping layout presence.</p>
+                    <p class="blog-text">How I turn geospatial data into maps for social media: start with the story, choose colours and labels that fit its mood, mute what doesn't matter, and add a final design touch. Illustrated with WRI India's awareness-day maps.</p>
                     <div class="blog-links-group">
-                        <a href="https://in.qgis.org/blog/storytelling-with-qgis/" class="blog-btn"><i class="fa-solid fa-newspaper"></i> Read Full Blog</a>
+                        <a href="https://in.qgis.org/blog/storytelling-with-qgis/" target="_blank" rel="noopener" class="blog-btn"><i class="fa-solid fa-newspaper"></i> Read Full Blog</a>
                     </div>
                 </div>
             </div>
@@ -236,23 +242,9 @@
                 <div class="blog-content">
                     <!-- <div class="blog-meta"><i class="fa-solid fa-chart-line"></i> Technical Workflow</div> -->
                     <h3 class="blog-title">Visualising PM 2.5 Time-series using GEE and PyQGIS</h3>
-                    <p class="blog-text">A systematic deep dive into parsing atmospheric data grids. Harnessing Google Earth Engine cloud capabilities paired with Python programmatic scripts to generate fluid multi-temporal environment visual tools.</p>
+                    <p class="blog-text">How I turned 23 years of satellite PM 2.5 data into an animated map of the Indo-Gangetic Plain: monthly composites in Google Earth Engine, a hillshade layout in QGIS, and a PyQGIS script that exports every frame for me.</p>
                     <div class="blog-links-group">
                         <a href="3_pm25_gee_pyqgis.html" class="blog-btn"><i class="fa-solid fa-newspaper"></i> Read Full Blog</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="blog-card">
-                <div class="blog-media-wrapper">
-                    <img src="images/1_portfolio_thumbnail.webp" alt="How I Built My Portfolio Screenshot">
-                </div>
-                <div class="blog-content">
-                    <!-- <div class="blog-meta"><i class="fa-solid fa-code"></i> Data Storytelling</div> -->
-                    <h3 class="blog-title">How I Built My Portfolio</h3>
-                    <p class="blog-text">A transparent architectural breakdown detailing the integration of geographic ideas, clean interactive designs, and custom responsive CSS blocks to build an impactful online web mapping layout presence.</p>
-                    <div class="blog-links-group">
-                        <a href="1_portfolio_building.html" class="blog-btn"><i class="fa-solid fa-newspaper"></i> Read Full Blog</a>
                     </div>
                 </div>
             </div>
@@ -264,9 +256,23 @@
                 <div class="blog-content">
                     <!-- <div class="blog-meta"><i class="fa-solid fa-moon"></i> Cartography</div> -->
                     <h3 class="blog-title">Mapping Nightlights using QGIS and GEE</h3>
-                    <p class="blog-text">Exploring spatial economic proxies through Earth observation data lines. Learning how to process satellite radiance arrays using combinations of QGIS rendering frames and engine routines.</p>
+                    <p class="blog-text">Mapping two decades of change in India's nightlights: I use the GEE plugin to bring the Harmonized Global Night Time Lights dataset straight into QGIS and combine 2000, 2010 and 2020 into a single RGB image.</p>
                     <div class="blog-links-group">
                         <a href="2_ntl_qgis_gee.html" class="blog-btn"><i class="fa-solid fa-newspaper"></i> Read Full Blog</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-media-wrapper">
+                    <img src="images/1_portfolio_thumbnail.webp" alt="How I Built My Portfolio Screenshot">
+                </div>
+                <div class="blog-content">
+                    <!-- <div class="blog-meta"><i class="fa-solid fa-code"></i> Data Storytelling</div> -->
+                    <h3 class="blog-title">How I Built My Portfolio</h3>
+                    <p class="blog-text">Why I built this site from scratch in plain HTML and CSS: planning the pages and an earth-toned palette, hosting it for free on GitHub Pages, and using Google's Gemini as a coding partner along the way.</p>
+                    <div class="blog-links-group">
+                        <a href="1_portfolio_building.html" class="blog-btn"><i class="fa-solid fa-newspaper"></i> Read Full Blog</a>
                     </div>
                 </div>
             </div>
@@ -297,12 +303,12 @@
             <div class="footer-links-group">
                 <h5>Social Outreach</h5>
                 <a href="https://www.instagram.com/geo.ti.maps" target="_blank">Instagram</a>
+                <a href="https://x.com/geo_tei" target="_blank">X</a>
             </div>
         </div>
         
         <div class="footer-bottom">
             <span>© 2026 Jyoti. All rights reserved.</span>
-            <span>Designed with Code <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i></span>
         </div>
     </footer>
 

@@ -53,6 +53,23 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.addEventListener("click", e => { if (e.target === modal) close(); });
         document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("active")) close(); });
     }
+
+    // --- Back to top button: appears after scrolling down one screen ---
+    const topBtn = document.createElement("button");
+    topBtn.className = "back-to-top";
+    topBtn.type = "button";
+    topBtn.setAttribute("aria-label", "Back to top");
+    topBtn.title = "Back to top";
+    topBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    document.body.appendChild(topBtn);
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    topBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+    const updateTopBtn = () => topBtn.classList.toggle("visible", window.scrollY > window.innerHeight * 0.8);
+    window.addEventListener("scroll", updateTopBtn, { passive: true });
+    updateTopBtn();
 });
 
 // --- Copy button on code blocks (used as onclick="copyCode(this)") ---

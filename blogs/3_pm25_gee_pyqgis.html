@@ -22,8 +22,8 @@
             <a href="../outreach/outreach.html">Outreach</a>
             <a href="../blogs/blogs.html" class="active" aria-current="page">Blogs</a>
             <a href="../about/mentions.html">Mentions</a>
-            <a href="../index.html#contact">Contact</a>
-            <a href="../assets/resume.pdf" target="_blank">Resume</a>
+            <a href="#contact">Contact</a>
+            <a href="../assets/Jyoti_CV.pdf" target="_blank">Resume</a>
         </nav>
     </header>
 
@@ -44,7 +44,7 @@
 
         <div class="figure">
             <a class="figure-media" href="images/3_pm25_cover.webp" data-lightbox="images/3_pm25_cover.webp"><img src="images/3_pm25_cover.webp" alt="some text."></a>
-            <p class="figure-caption"><i>Particulate Matter (PM) 2.5 concentrations over Indian subcontinent and adjecent areas in the month of January (screenshot from GEE script)</i></p>
+            <p class="figure-caption"><i>Particulate Matter (PM) 2.5 concentrations over the Indian subcontinent and adjacent areas in the month of January (screenshot from GEE script)</i></p>
         </div>
 
 <section class="content-section" id="importance_pm25">
@@ -68,7 +68,7 @@
 <section class="content-section" id="data_platforms">
 
 <h2>Data &amp; Platforms</h2>
-<p>I have used <a href="https://gee-community-catalog.org/projects/global_pm25/?h=global+monthly+satellite+derived+pm2.5">Global Monthly Satellite-derived PM 2.5</a> from <a href="https://gee-community-catalog.org/">Awesome GEE Community Catalog</a>, which is one of my favourite data sources for all kinds of remote sensing datasets. The dataset provides monthly and annual gridded estimated of ground-level PM 2.5 from 1998 to 2022. This makes it ideal for visualising a consistent long-term time series for any region. I have used <a href="https://code.earthengine.google.co.in/">Google Earth Engine (GEE)</a> to process and export the data for our region of interest. </p>
+<p>I have used <a href="https://gee-community-catalog.org/projects/global_pm25/?h=global+monthly+satellite+derived+pm2.5">Global Monthly Satellite-derived PM 2.5</a> from <a href="https://gee-community-catalog.org/">Awesome GEE Community Catalog</a>, which is one of my favourite data sources for all kinds of remote sensing datasets. The dataset provides monthly and annual gridded estimates of ground-level PM 2.5 from 1998 to 2022. This makes it ideal for visualising a consistent long-term time series for any region. I have used <a href="https://code.earthengine.google.co.in/">Google Earth Engine (GEE)</a> to process and export the data for our region of interest. </p>
 <p>To add depth to the visualisation, I have used elevation data from <a href="https://developers.google.com/earth-engine/datasets/catalog/CGIAR_SRTM90_V4">Shuttle Radar Topography Mission (SRTM)</a> downloaded from GEE. This is important in this case, as it will help highlight the region's geography, which plays a vital role in shaping the movement of air particles. </p>
 <p>After exporting the relevant rasters, I have used QGIS for visualisation, designed the template, and used PyQGIS to automate the export of each frame of my time series. Being an open-source tool, it’s clearly one of my favourite tools for cartography. In the end, I have used python to create an animated GIF.  </p>
 
@@ -88,7 +88,7 @@
 <p>We will now design a map layout by adding fixed and dynamic elements. In this case, our fixed elements would be the main title, data source, labels, legend, north arrow and scale bar, while our dynamic element would be the month name. We will choose suitable names for the layout and the dynamic element, as we will need them when automating our exports.  </p>
 <div class="figure"><a class="figure-media" data-lightbox="images/3_pm25_qgis_layout.webp" href="images/3_pm25_qgis_layout.webp"><img alt="" loading="lazy" src="images/3_pm25_qgis_layout.webp"/></a><p class="figure-caption">QGIS map layout with fixed and dynamic elements</p></div>
 <h3>Automating the frame export with PyQGIS</h3>
-<p>Python in QGIS is a powerful tool, especially when you must perform repetitive tasks. In this case, we need to export 12 frames, one for each month of the year. If we were to do this manually, it would take about 6-7 minutes (that’s the time I took to export the frames manually). However, with the help of Python in QGIS, we can finish this task in around 5 minutes! That’s an efficiency improvement of 13-15%, which might seem modest for 12 frames, but imagine performing this task for 100 frames. Moreover, automating tasks this way allows you to simply click once, walk away, and maybe hydrate yourself or take a 5-minute walk while the script runs. Another advantage of automating tasks is that the same code can be reused for any number of exports, with some minor tweaks and adjustments in the code. </p>
+<p>Python in QGIS is a powerful tool, especially when you must perform repetitive tasks. In this case, we need to export 12 frames, one for each month of the year. If we were to do this manually, it would take about 6-7 minutes (that’s the time I took to export the frames manually). However, with the help of Python in QGIS, we can finish this task in around 5 minutes! That’s a time saving of roughly 17-29%, which might seem modest for 12 frames, but imagine performing this task for 100 frames. Moreover, automating tasks this way allows you to simply click once, walk away, and maybe hydrate yourself or take a 5-minute walk while the script runs. Another advantage of automating tasks is that the same code can be reused for any number of exports, with some minor tweaks and adjustments in the code. </p>
 <p><i>Please note that I have not accounted for the time spent writing the Python script, as I already had a script ready from another project. These days, I mostly use a generative AI tool to write scripts for me, so that’s a huge time-saver as well. </i></p>
 <p>You can simply copy-paste the following code in your python console in QGIS to save more time!</p>
 <div class="code-snippet">
@@ -209,7 +209,7 @@ create_gif(path, out)
 <p>The final visualisation shows major monthly shifts in PM 2.5 concentrations in the Indo-Gangetic plain. We can clearly see the winter pollution spiking up, monsoon season washing out the concentrations, and the post-monsoon rebound. While this pollutant might be invisible due to its small size, visualisations like this help in making the trend visible. Moreover, presence of hillshade as a background context makes the bowl effect of the region quite visible. The region is essentially a geographic basin, enclosed by mountain ranges on all sides. When temperature inversions occur in the winter, these mountains act as a barrier that traps cold air near the ground, making it difficult for pollutants to disperse and leading to higher concentrations.</p>
 <div class="figure"><div class="figure-media"><video autoplay="" controls="" loop="" muted="" playsinline=""><source src="images/3_PM25_NorthIndia_2025.mp4" type="video/mp4"/></video></div><p class="figure-caption">Final animation showing monthly variations in PM 2.5 concentrations</p></div>
 <p>While understanding patterns in geospatial data is the goal, achieving these insights requires selecting the right tools and leveraging automation. Moreover, automated workflows help remove the risk of human error and ensure consistency in the final product. More recently, I have realised that I can move away from repetitive tasks by shifting the heavy lifting of data processing to tools like GEE and PyQGIS, and focus more on interpreting the data and telling the story behind the map.</p>
-<p>I would highly encourage you to try this approach with other indicators or datasets (such as Nitrogen Dioxide from Sentinel3, Land Surface Temperature from Landsat8, or Vegetation Indices). Do share your results with me whenever you get a chance. </p>
+<p>I would highly encourage you to try this approach with other indicators or datasets (such as Nitrogen Dioxide from Sentinel-5P, Land Surface Temperature from Landsat 8, or Vegetation Indices). Do share your results with me whenever you get a chance. </p>
 
 </section>
 <section class="content-section" id="acknowledgements">
@@ -242,12 +242,12 @@ create_gif(path, out)
             <div class="footer-links-group">
                 <h5>Social Outreach</h5>
                 <a href="https://www.instagram.com/geo.ti.maps" target="_blank">Instagram</a>
+                <a href="https://x.com/geo_tei" target="_blank">X</a>
             </div>
         </div>
 
         <div class="footer-bottom">
             <span>&copy; 2026 Jyoti. All rights reserved.</span>
-            <span>Designed with Code <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i></span>
         </div>
     </footer>
 

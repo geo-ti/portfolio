@@ -74,6 +74,18 @@
         .skill-list li { font-size: 0.95rem; margin-bottom: 8px; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
         .skill-list i { color: var(--accent-green); font-size: 0.85rem; }
 
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; margin-top: 25px; }
+        .cert-card { background: var(--white); border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+        .cert-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+        .cert-thumb-link { display: block; aspect-ratio: 7 / 5; background: #f1f5f9; border-bottom: 1px solid #e2e8f0; }
+        .cert-thumb { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .cert-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; line-height: 1.4; color: var(--text-dark); }
+        .cert-body strong { font-weight: 600; }
+        .cert-verify { font-size: 0.82rem; color: var(--primary-blue); text-decoration: none; font-weight: 500; margin-top: 2px; }
+        .cert-verify:hover { text-decoration: underline; }
+        .cert-verify i { font-size: 0.7rem; }
+        .cert-issuer { color: var(--text-muted); font-size: 0.88rem; }
+
         @media (max-width: 768px) { .main-container { padding: 120px 5% 60px 5%; } .skills-section { padding: 25px; } .timeline { margin-left: 5px; } }
     </style>
 </head>
@@ -91,8 +103,8 @@
             <a href="../outreach/outreach.html">Outreach</a>
             <a href="../blogs/blogs.html">Blogs</a>
             <a href="../about/mentions.html">Mentions</a>
-            <a href="../index.html#contact">Contact</a>
-            <a href="../assets/resume.pdf" target="_blank">Resume</a>
+            <a href="#contact">Contact</a>
+            <a href="../assets/Jyoti_CV.pdf" target="_blank">Resume</a>
         </nav>
     </header>
 
@@ -106,17 +118,20 @@
         <section class="bio-section">
             <h1 class="page-title">About Me <span style="font-size: 1.8rem; vertical-align: middle;">👋</span></h1>
             <p class="about-text" style="font-size: 1.15rem; margin-bottom: 20px;">
-                I am a geospatial analyst passionate about sustainability and creating efficient workflows for remote sensing and GIS analysis. I enjoy solving real-world problems with spatial data and helping drive data-driven decision-making.
+                My path into geospatial work began with a B.Tech in Civil Engineering at IET Lucknow and an M.Tech in Remote Sensing and GIS at NIT Karnataka. There I built Google Earth Engine workflows for my thesis, which received an IEEE-GRSS Certificate of Appreciation in the 2020 Best Thesis Awards (Kerala Chapter).
+            </p>
+            <p class="about-text" style="font-size: 1.1rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px;">
+                Over the past six years I have worked across research, industry and policy. I built semi-automated asset extraction tools at Moody's RMS, created a Google Earth Engine app for CMIP5 climate projections at ICARDA, and managed global spatial datasets as a GIS Analyst at X, Alphabet. Since 2020 I have been at WRI India, where I now lead geospatial and climate analytics for state and city sustainability projects, including climate action plans and heat mitigation strategies for Mumbai, Bengaluru, Nashik, Chhatrapati Sambhajinagar and Tamil Nadu.
             </p>
             <p class="about-text" style="font-size: 1.1rem; color: var(--text-muted); line-height: 1.7;">
-                I embrace continuous learning, which enables me to gain new skills and adapt to dynamic environments rapidly. Ultimately, my goal is to channel my background and skills into building a resilient and sustainable world that safeguards all the living beings of this beautiful planet.
+                Beyond project work, I share what I learn through blogs and the #30DayMapChallenge, and I recently completed Terra.do's Learning for Action: Climate Change programme. What drives me hasn't changed: using spatial data to help build a resilient, sustainable world for all the living beings on this planet.
             </p>
         </section>
 
         <section class="timeline-section">
             <h2 class="section-heading"><i class="fa-solid fa-route"></i> Professional Journey</h2>
             <div class="timeline">
-                
+
                 <div class="timeline-item">
                     <div class="timeline-badge"><i class="fa-solid fa-briefcase"></i></div>
                     <div class="time-period"><i class="fa-regular fa-calendar-days"></i> Sept 2021 - Present</div>
@@ -124,10 +139,11 @@
                     <div class="company-name">World Resources Institute (WRI) India</div>
                     <div class="job-desc">
                         <ul>
-                            <li>Spearheaded geospatial and climate analytics initiatives across state and city-level sustainability projects.</li>
-                            <li>Produced high-precision thematic maps, translating complex spatial datasets into actionable insights across 6 Indian cities.</li>
-                            <li>Conducted large-scale spatial data validation and QA/QC assessments for prominent institutional stakeholders like NITI Aayog.</li>
-                            <li>Automated complex remote sensing and environmental monitoring workflows using Python and Google Earth Engine.</li>
+                        <li>Spearheaded geospatial and climate analytics initiatives across 5+ large-scale state and city-level sustainability projects, keeping all GIS outputs aligned with approved technical standards and methodologies.</li>
+                        <li>Produced high-precision thematic maps, visualisations and analytical reports in QGIS and ArcGIS Pro, turning complex spatial data into insights for climate policy across 6 Indian cities.</li>
+                        <li>Led multi-stage execution of urban sustainability and climate resilience projects while mentoring junior associates and interns.</li>
+                        <li>Conducted large-scale spatial data validation, QA/QC and integrity assessments for government and institutional stakeholders, including NITI Aayog.</li>
+                        <li>Automated geospatial workflows with Python and Google Earth Engine, speeding up data retrieval, time-series analysis and environmental monitoring.</li>
                         </ul>
                     </div>
                 </div>
@@ -139,8 +155,10 @@
                     <div class="company-name">X, Alphabet</div>
                     <div class="job-desc">
                         <ul>
-                            <li>Managed and monitored operational global spatial datasets while maintaining geospatial accuracy and consistency.</li>
-                            <li>Leveraged advanced remote sensing techniques to generate high-precision deployment insights.</li>
+                        <li>Managed and monitored global spatial datasets, maintaining accuracy and geospatial consistency across operational projects.</li>
+                        <li>Used remote sensing and geospatial analysis to generate high-precision insights, improving project turnaround and decision-making.</li>
+                        <li>Supported GIS system integration to identify optimal global site locations through spatial intelligence and location-based analytics.</li>
+                        <li>Worked with cross-functional global teams to streamline GIS data workflows and support strategic infrastructure planning.</li>
                         </ul>
                     </div>
                 </div>
@@ -149,10 +167,58 @@
                     <div class="timeline-badge"><i class="fa-solid fa-cloud-sun-rain"></i></div>
                     <div class="time-period"><i class="fa-regular fa-calendar-days"></i> March 2021 - June 2021</div>
                     <div class="job-title">Climate Analytics Consultant (Contract)</div>
-                    <div class="company-name">International Center for Agricultural Research in Dry Areas (ICARDA)</div>
+                    <div class="company-name">International Center for Agricultural Research in the Dry Areas (ICARDA)</div>
                     <div class="job-desc">
                         <ul>
-                            <li>Developed a custom Google Earth Engine application for processing, visualization, and export of high-volume CMIP5 NEX-GDDP climate projection datasets.</li>
+                        <li>Developed a custom Google Earth Engine application to visualise and export high-volume CMIP5 NEX-GDDP climate projection datasets.</li>
+                        <li>Made large-scale climate data accessible for sustainability decisions in arid and environmentally vulnerable regions.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="time-period"><i class="fa-regular fa-calendar-days"></i> Aug 2020 - Aug 2021</div>
+                    <div class="job-title">Consultant</div>
+                    <div class="company-name">World Resources Institute (WRI) India</div>
+                    <div class="job-desc">
+                        <ul>
+                        <li>Delivered geospatial analysis and remote sensing support across environmental and urban development projects.</li>
+                        <li>Contributed to environmental research through spatial data interpretation, cartographic visualisation and GIS-based analysis.</li>
+                        <li>Helped project teams improve spatial data workflows, map production quality and reporting efficiency.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge"><i class="fa-solid fa-building"></i></div>
+                    <div class="time-period"><i class="fa-regular fa-calendar-days"></i> July 2019 - March 2020</div>
+                    <div class="job-title">Intern</div>
+                    <div class="company-name">Moody's (formerly Risk Management Solutions) India</div>
+                    <div class="job-desc">
+                        <ul>
+                        <li>Collaborated on semi-automated asset extraction frameworks that improved spatial data accuracy and operational efficiency by 30%.</li>
+                        <li>Built internal GIS support tools to streamline spatial data queries and improve use of GIS software across teams.</li>
+                        <li>Assisted with workflow optimisation and spatial data processing for risk and infrastructure projects.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="timeline-section">
+            <h2 class="section-heading"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="time-period"><i class="fa-regular fa-calendar-days"></i> Oct 2025 - Jan 2026</div>
+                    <div class="job-title">Learning for Action: Climate Change</div>
+                    <div class="company-name">Terra.do (Online)</div>
+                    <div class="job-desc">
+                        <ul>
+                        <li>Completed a climate change programme on the science, solutions and pathways to climate action.</li>
                         </ul>
                     </div>
                 </div>
@@ -161,10 +227,23 @@
                     <div class="timeline-badge"><i class="fa-solid fa-graduation-cap"></i></div>
                     <div class="time-period"><i class="fa-regular fa-calendar-days"></i> 2018 - 2020</div>
                     <div class="job-title">Master of Technology — Remote Sensing & GIS</div>
-                    <div class="company-name">National Institute of Technology, Karnataka, India</div>
+                    <div class="company-name">National Institute of Technology Karnataka (NITK), Surathkal</div>
                     <div class="job-desc">
                         <ul>
-                            <li>Graduated with a 9.43 CGPA. Developed custom workflows on Google Earth Engine which were recognized for best thesis nomination framework.</li>
+                        <li>Graduated with a CGPA of 9.43.</li>
+                        <li>Thesis on Google Earth Engine workflows for built-up extraction received an IEEE-GRSS Certificate of Appreciation, Best Thesis Awards (Kerala Chapter) 2020.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-badge"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="time-period"><i class="fa-regular fa-calendar-days"></i> 2014 - 2018</div>
+                    <div class="job-title">Bachelor of Technology — Civil Engineering</div>
+                    <div class="company-name">Institute of Engineering and Technology (IET), Lucknow</div>
+                    <div class="job-desc">
+                        <ul>
+                        <li>Graduated with 77.7%.</li>
                         </ul>
                     </div>
                 </div>
@@ -206,12 +285,112 @@
             </div>
         </section>
 
+        <section class="skills-section cert-section">
+            <h2 class="section-heading"><i class="fa-solid fa-certificate"></i> Certifications &amp; Training</h2>
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <a href="certificates/esri_spatial_data_science_2026.webp" target="_blank" rel="noopener" class="cert-thumb-link">
+                        <img src="certificates/thumbs/esri_spatial_data_science_2026.webp" alt="Esri certificate: Spatial Data Science: The New Frontier in Analytics" width="560" height="400" loading="lazy" class="cert-thumb">
+                    </a>
+                    <div class="cert-body">
+                        <strong>Spatial Data Science: The New Frontier in Analytics</strong>
+                        <span class="cert-issuer">Esri · Nov 2026</span>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <a href="certificates/undrr_ai_early_warning_2026.webp" target="_blank" rel="noopener" class="cert-thumb-link">
+                        <img src="certificates/thumbs/undrr_ai_early_warning_2026.webp" alt="UNDRR certificate: AI for Multi-Hazard Early Warning Systems (Masterclass)" width="560" height="400" loading="lazy" class="cert-thumb">
+                    </a>
+                    <div class="cert-body">
+                        <strong>AI for Multi-Hazard Early Warning Systems (Masterclass)</strong>
+                        <span class="cert-issuer">UNDRR · Sept 2026</span>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <a href="certificates/spatialthoughts_agentic_coding_2026.webp" target="_blank" rel="noopener" class="cert-thumb-link">
+                        <img src="certificates/thumbs/spatialthoughts_agentic_coding_2026.webp" alt="SpatialThoughts certificate: Agentic Coding for Geospatial" width="560" height="400" loading="lazy" class="cert-thumb">
+                    </a>
+                    <div class="cert-body">
+                        <strong>Agentic Coding for Geospatial</strong>
+                        <span class="cert-issuer">SpatialThoughts · Aug 2026</span>
+                        <a class="cert-verify" href="https://spatialthoughts.com/verify/ST-DEVELOPER-1006/" target="_blank" rel="noopener">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <a href="certificates/ccai_summer_school_2026.webp" target="_blank" rel="noopener" class="cert-thumb-link">
+                        <img src="certificates/thumbs/ccai_summer_school_2026.webp" alt="Climate Change AI certificate: Climate Change AI Virtual Summer School 2026" width="560" height="400" loading="lazy" class="cert-thumb">
+                    </a>
+                    <div class="cert-body">
+                        <strong>Climate Change AI Virtual Summer School 2026</strong>
+                        <span class="cert-issuer">Climate Change AI · Jul – Aug 2026</span>
+                        <a class="cert-verify" href="certificates/ccai_summer_school_2026_modules.webp" target="_blank" rel="noopener">Modules completed <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <a href="certificates/arset_species_distribution_2026.webp" target="_blank" rel="noopener" class="cert-thumb-link">
+                        <img src="certificates/thumbs/arset_species_distribution_2026.webp" alt="NASA ARSET certificate: Species Distribution Modeling with Google Earth Engine" width="560" height="400" loading="lazy" class="cert-thumb">
+                    </a>
+                    <div class="cert-body">
+                        <strong>Species Distribution Modeling with Google Earth Engine</strong>
+                        <span class="cert-issuer">NASA ARSET · Jul 2026</span>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <a href="certificates/arset_flood_monitoring_2026.webp" target="_blank" rel="noopener" class="cert-thumb-link">
+                        <img src="certificates/thumbs/arset_flood_monitoring_2026.webp" alt="NASA ARSET certificate: Monitoring and Predicting Floods Using Earth Observations" width="560" height="400" loading="lazy" class="cert-thumb">
+                    </a>
+                    <div class="cert-body">
+                        <strong>Monitoring and Predicting Floods Using Earth Observations</strong>
+                        <span class="cert-issuer">NASA ARSET · Jun 2026</span>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <a href="certificates/arset_groundwater_2026.webp" target="_blank" rel="noopener" class="cert-thumb-link">
+                        <img src="certificates/thumbs/arset_groundwater_2026.webp" alt="NASA ARSET certificate: Monitoring Groundwater Changes for Water Resources Management" width="560" height="400" loading="lazy" class="cert-thumb">
+                    </a>
+                    <div class="cert-body">
+                        <strong>Monitoring Groundwater Changes for Water Resources Management</strong>
+                        <span class="cert-issuer">NASA ARSET · Apr 2026</span>
+                    </div>
+                </div>
+                <div class="cert-card">
+                    <a href="certificates/spatialthoughts_pyqgis_2024.webp" target="_blank" rel="noopener" class="cert-thumb-link">
+                        <img src="certificates/thumbs/spatialthoughts_pyqgis_2024.webp" alt="SpatialThoughts certificate: PyQGIS Masterclass: Customizing QGIS with Python" width="560" height="400" loading="lazy" class="cert-thumb">
+                    </a>
+                    <div class="cert-body">
+                        <strong>PyQGIS Masterclass: Customizing QGIS with Python</strong>
+                        <span class="cert-issuer">SpatialThoughts · May 2024</span>
+                        <a class="cert-verify" href="http://changelog.qgis.org/en/qgis/certificate/QGIS-5644/" target="_blank" rel="noopener">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <footer>
-        <div class="footer-bottom" style="max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between;">
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h4>JYOTI</h4>
+                <p style="color: #64748b; font-size: 0.85rem; margin-top: 4px;">Geospatial Analysis | Remote Sensing | Cartography | Urban Sustainability</p>
+            </div>
+            
+            <div class="footer-links-group">
+                <h5>Connect</h5>
+                <a href="mailto:jyoti9412nitk@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/jyotisingh26/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/geo-ti" target="_blank">GitHub</a>
+            </div>
+
+            <div class="footer-links-group">
+                <h5>Social Outreach</h5>
+                <a href="https://www.instagram.com/geo.ti.maps" target="_blank">Instagram</a>
+                <a href="https://x.com/geo_tei" target="_blank">X</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
             <span>© 2026 Jyoti. All rights reserved.</span>
-            <span>Designed with Code <i class="fa-solid fa-heart" style="color: #e11d48; font-size: 0.75rem;"></i></span>
         </div>
     </footer>
 
