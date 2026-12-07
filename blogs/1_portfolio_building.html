@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <title>Blog - My Portfolio</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- GENERAL PAGE LAYOUT --- */
+        .main-container { padding: 140px 8% 80px 8%; max-width: 900px; margin: 0 auto; position: relative; }
+        
+        /* --- HEADER ACCENTS --- */
+        .page-title { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 10px; font-weight: 800; line-height: 1.3; }
+        .page-subtitle { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 35px; line-height: 1.6; font-style: italic; }
+        
+        /* --- FLOATING DECORATIVE BACKGROUND MAP ELEMENTS --- */
+        .deco-icon {
+            position: absolute;
+            color: rgba(110, 142, 34, 0.06);
+            font-size: 2.5rem;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .deco-globe { top: 130px; right: -2%; transform: rotate(15deg); }
+        .deco-map { bottom: 300px; left: -6%; transform: rotate(-12deg); }
+        .deco-code { top: 45%; right: -5%; transform: rotate(8deg); font-size: 2.2rem; }
+
+        /* --- POST HERO IMAGE BLOCK --- */
+        .hero-image-container {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            margin-bottom: 45px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            cursor: zoom-in;
+            position: relative;
+        }
+        .hero-image-container::before {
+            content: '\f00e'; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(42, 92, 145, 0.3);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+        .hero-image-container:hover::before { opacity: 1; }
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .hero-image-container:hover img { transform: scale(1.01); }
+
+        /* --- SUB-NAVIGATION INTERNAL ANCHOR BAR --- */
+        .internal-nav {
+            background: var(--bg-light);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 15px 25px;
+            margin-bottom: 50px;
+        }
+        .internal-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            justify-content: center;
+        }
+        .internal-nav a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .internal-nav a:hover { color: var(--accent-green); }
+
+        /* --- ARTICLE STRUCTURE AND CONTENT BODY --- */
+        .content-section {
+            margin-bottom: 55px;
+            scroll-margin-top: 100px;
+        }
+        .content-section h2 {
+            font-size: 1.6rem;
+            color: var(--primary-blue);
+            margin-bottom: 18px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+        .content-section p {
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+        .content-section ul {
+            margin-bottom: 22px;
+            padding-left: 24px;
+        }
+        .content-section li {
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .content-section b {
+            color: var(--primary-blue);
+        }
+
+        /* --- ARTICLE RECTANGULAR VISUAL INSERTS --- */
+        .visuals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 25px 0;
+        }
+        .visual-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--white);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+            cursor: zoom-in;
+            position: relative;
+        }
+        .visual-card::before {
+            content: '\f00e'; 
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(42, 92, 145, 0.4);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+        .visual-card:hover::before { opacity: 1; }
+        .visual-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .visual-card:hover img { transform: scale(1.02); }
+
+        /* --- LIGHTBOX MODAL --- */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .lightbox-modal.active { display: flex; opacity: 1; }
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 85%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform: scale(0.95);
+            transition: transform 0.3s ease;
+        }
+        .lightbox-modal.active .lightbox-content { transform: scale(1); }
+        .lightbox-close {
+            position: absolute;
+            top: 30px; right: 40px;
+            color: #f8fafc;
+            font-size: 2.5rem;
+            font-weight: 300;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .lightbox-close:hover { color: var(--accent-green); }
+
+        @media (max-width: 768px) {
+            .main-container { padding: 120px 5% 60px 5%; }
+            .page-title { font-size: 2rem; }
+            .internal-nav { display: none; }
+            .lightbox-close { top: 20px; right: 25px; font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="../index.html" class="logo-frame">
+            <img src="../assets/logo.png" class="portfolio-logo" alt="Jyoti logo, home">
+        </a>
+        <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="../about/about.html">About</a>
+            <a href="../projects/index.html">Projects</a>
+            <a href="../outreach/outreach.html">Outreach</a>
+            <a href="../blogs/blogs.html" class="active" aria-current="page">Blogs</a>
+            <a href="../about/mentions.html">Mentions</a>
+            <a href="#contact">Contact</a>
+            <a href="../assets/Jyoti_CV.pdf" target="_blank">Resume</a>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        
+        <i class="fa-solid fa-earth-americas deco-icon deco-globe"></i>
+        <i class="fa-solid fa-map deco-icon deco-map"></i>
+        <i class="fa-solid fa-code deco-icon deco-code"></i>
+        
+        <h1 class="page-title">Blog: How I Built This Portfolio</h1>
+        <p class="page-subtitle">A look behind the scenes of my GitHub Pages journey</p>
+            
+        <nav class="internal-nav">
+            <ul>
+                <li><a href="#introduction"><i class="fa-solid fa-align-left"></i> Introduction</a></li>
+                <li><a href="#planning"><i class="fa-solid fa-compass"></i> Planning & Design</a></li>
+                <li><a href="#implementation"><i class="fa-solid fa-laptop-code"></i> Implementation</a></li>
+                <li><a href="#visuals"><i class="fa-solid fa-images"></i> Visuals</a></li>
+                <li><a href="#gemini-help"><i class="fa-solid fa-wand-magic-sparkles"></i> Gemini's Role</a></li>
+                <li><a href="#takeaways"><i class="fa-solid fa-square-check"></i> Key Takeaways</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-image-container zoomable-media">
+            <img src="images/1a_Gemini_generated.webp" alt="Creative portfolio background design graphic">
+        </div>
+
+        <section id="introduction" class="content-section">
+            <div class="container">
+                <h2>Introduction</h2>
+                <p>Welcome to my portfolio! This website is a space for me to showcase my work as a geospatial analyst, share my insights through blogs, and connect with other professionals in the field. I wanted a platform that was completely mine—one where I could control the design, the content, and the user experience. That's why I decided to build this portfolio from scratch and host it using GitHub Pages.</p>
+                <p>In this blog post, I'll take you through the journey of creating this site, from the initial planning stages to the final implementation, and highlight how I utilized an AI assistant to streamline the process.</p>
+            </div>
+        </section>
+
+        <section id="planning" class="content-section">
+            <div class="container">
+                <h2>Planning & Design</h2>
+                <p>Before writing any code, I spent time planning the structure and aesthetic of the site. I knew I wanted a clean, professional look with a natural, earth-toned color palette that reflected my work in environmental and urban sustainability. I decided on a combination of deep slate blue as the primary color and an olive-sage green as an accent color, derived from the leaves in my logo.</p>
+                <p>I also mapped out the core pages I would need:</p>
+                <ul>
+                    <li><b>Home:</b> An overview of who I am, my skills, and some featured work.</li>
+                    <li><b>About:</b> More details about my background, education, and experience.</li>
+                    <li><b>Projects:</b> A space to display specific projects I have worked on, categorized by theme.</li>
+                    <li><b>Outreach:</b> Highlighting my presentations, workshops, and community involvement.</li>
+                    <li><b>Blogs:</b> A place to share technical workflows, tutorials, and thoughts on industry trends.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="implementation" class="content-section">
+            <div class="container">
+                <h2>Implementation</h2>
+                <p>With a design in mind, I began writing the HTML and CSS. I chose to build the site from scratch rather than using a complex framework or a rigid template builder. This approach gave me total control over every element, allowing me to learn the underlying mechanics of web development and ensure the site was lightweight and fast.</p>
+                <p>Hosting the site on GitHub Pages was a straightforward choice. It integrates perfectly with my version control system, provides a reliable and free hosting solution, and allows me to update the site instantly with a simple code push.</p>
+            </div>
+        </section>
+
+        <section id="visuals" class="content-section">
+            <div class="container">
+                <h2>Visuals</h2>
+                <p>To make the portfolio engaging, I focused heavily on visual storytelling. This involved creating custom graphics, formatting map outputs for optimal web viewing, and integrating interactive features like full-screen lightboxes for images and video previews.</p>
+                <div class="visuals-grid">
+                    <div class="visual-card zoomable-media">
+                        <img src="images/1b_home_screenshot.webp" alt="Screenshot of my portfolio home page">
+                    </div>
+                    <div class="visual-card zoomable-media">
+                        <img src="images/1c_projects_screenshot.webp" alt="Screenshot of my projects page on a laptop and phone">
+                    </div>
+                </div>
+                <p>These visuals help demonstrate the practical applications of my geospatial skills and make the technical content more accessible to visitors.</p>
+            </div>
+        </section>
+
+        <section id="gemini-help" class="content-section">
+            <div class="container">
+                <h2>Gemini's Role</h2>
+                <p>Throughout the development process, I used Google's Gemini assistant as a collaborative coding partner. It didn't build the site for me, but it acted as an incredibly efficient sounding board and accelerator. Here are a few ways Gemini helped:</p>
+                <ul>
+                    <li><b>Refining Code:</b> I would often share a code snippet I had written and ask, "How can I make this more efficient?" or "How can I ensure this layout is fully responsive?" Gemini would provide optimized alternatives, explaining the adjustments made.</li>
+                    <li><b>Structuring CSS:</b> Managing CSS can become messy quickly. Gemini helped me organize my stylesheet, implement reusable variables for colors and fonts, and use appropriate CSS specificity to make sure my changes only applied where I wanted them.</li>
+                    </ul>
+                <p>Working with an AI assistant like Gemini streamlined my workflow, acted as a coding consultant, and ultimately helped me create a better final product.</p>
+            </div>
+        </section>
+
+        <section id="takeaways" class="content-section">
+            <div class="container">
+                <h2>My Key Takeaways</h2>
+                <p>Building this portfolio from scratch was a rewarding experience. It not only gave me a professional platform to display my work but also reinforced my fundamental web development skills. The process taught me that with a solid plan and a few key tools, creating a polished online presence is both achievable and highly valuable.</p>
+                <p>If you're in a technical field and don't have a portfolio, I highly recommend this approach. It’s a powerful way to show, not just tell, what you can do.</p>
+            </div>
+        </section>
+        
+    </main>
+
+    <div class="lightbox-modal" id="lightboxModal">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <img class="lightbox-content" id="lightboxTargetImg" src="" alt="Maximized View">
+    </div>
+
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h4>JYOTI</h4>
+                <p style="color: #64748b; font-size: 0.85rem; margin-top: 4px;">Geospatial Analysis | Remote Sensing | Cartography | Urban Sustainability</p>
+            </div>
+            
+            <div class="footer-links-group">
+                <h5>Connect</h5>
+                <a href="mailto:jyoti9412nitk@gmail.com">Email</a>
+                <a href="https://www.linkedin.com/in/jyotisingh26/" target="_blank">LinkedIn</a>
+                <a href="https://github.com/geo-ti" target="_blank">GitHub</a>
+            </div>
+
+            <div class="footer-links-group">
+                <h5>Social Outreach</h5>
+                <a href="https://www.instagram.com/geo.ti.maps" target="_blank">Instagram</a>
+                <a href="https://x.com/geo_tei" target="_blank">X</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <span>© 2026 Jyoti. All rights reserved.</span>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById("lightboxModal");
+            const targetImg = document.getElementById("lightboxTargetImg");
+            const closeBtn = document.getElementById("lightboxClose");
+            const zoomContainers = document.querySelectorAll(".zoomable-media");
+
+            zoomContainers.forEach(container => {
+                container.addEventListener("click", () => {
+                    const img = container.querySelector("img");
+                    if (img) {
+                        targetImg.src = img.src;
+                        targetImg.alt = img.alt;
+                        modal.classList.add("active");
+                        document.body.style.overflow = "hidden";
+                    }
+                });
+            });
+
+            const closeModal = () => {
+                modal.classList.remove("active");
+                document.body.style.overflow = "";
+                setTimeout(() => { targetImg.src = ""; }, 300);
+            };
+
+            closeBtn.addEventListener("click", closeModal);
+            modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("active")) closeModal(); });
+        });
+    </script>
+
+    <script src="../assets/site.js"></script>
+</body>
+</html>
