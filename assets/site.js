@@ -17,20 +17,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // --- Full-size image viewer for elements marked data-lightbox ---
     // data-lightbox can hold the full-size image path; otherwise the inner image is used.
+    // data-lightbox-set (optional) holds a JSON list of {src, caption}: adds arrows to step through them.
     const triggers = document.querySelectorAll("[data-lightbox]");
     if (triggers.length) {
         const modal = document.createElement("div");
         modal.className = "lightbox-modal";
         modal.setAttribute("role", "dialog");
         modal.setAttribute("aria-modal", "true");
-        modal.innerHTML = '<button class="lightbox-close" aria-label="Close">&times;</button><img alt="">';
+        modal.innerHTML = '<button class="lightbox-close" aria-label="Close">&times;</button><button class="lightbox-arrow lightbox-prev" aria-label="Previous image" hidden>&#8249;</button><img alt=""><button class="lightbox-arrow lightbox-next" aria-label="Next image" hidden>&#8250;</button><p class="lightbox-caption" aria-live="polite" hidden></p>';
         document.body.appendChild(modal);
         const big = modal.querySelector("img");
         const closeBtn = modal.querySelector(".lightbox-close");
 
-        const open = (src, alt) => {
+        const prevBtn = modal.querySelector(".lightbox-prev");
+        const nextBtn = modal.querySelector(".lightbox-next");
+        const caption = modal.querySelector(".lightbox-caption");
+        let set = [], index = 0;
+
+        const show = i => {
+            index = (i + set.length) % set.length;
+            big.src = set[index].src;
+            big.alt = set[index].caption;
+            caption.textContent = `${index + 1} / ${set.length} · ${set[index].caption}`;
+        };
+
+        const open = (src, alt, images) => {
+            set = images || [];
+            [prevBtn, nextBtn, caption].forEach(el => { el.hidden = !set.length; });
             big.src = src;
             big.alt = alt || "";
+            if (set.length) show(0);
             modal.classList.add("active");
             document.body.style.overflow = "hidden";
             closeBtn.focus();
@@ -46,10 +62,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 e.preventDefault();
                 const img = el.querySelector("img");
                 const src = el.getAttribute("data-lightbox") || el.getAttribute("href") || (img && img.src);
-                if (src) open(src, img ? img.alt : "");
+                const images = el.dataset.lightboxSet ? JSON.parse(el.dataset.lightboxSet) : null;
+                if (src) open(src, img ? img.alt : "", images);
             });
         });
         closeBtn.addEventListener("click", close);
+        prevBtn.addEventListener("click", () => show(index - 1));
+        nextBtn.addEventListener("click", () => show(index + 1));
+        document.addEventListener("keydown", e => {
+            if (!set.length || !modal.classList.contains("active")) return;
+            if (e.key === "ArrowLeft") show(index - 1);
+            if (e.key === "ArrowRight") show(index + 1);
+        });
         modal.addEventListener("click", e => { if (e.target === modal) close(); });
         document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("active")) close(); });
     }

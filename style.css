@@ -504,6 +504,13 @@ a.blog-media-wrapper { cursor: pointer; }
     line-height: 1;
 }
 .lightbox-close:hover { color: var(--accent-green); }
+/* Arrows and caption, shown only for image sets (data-lightbox-set) */
+.lightbox-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; width: 48px; height: 48px; border: none; border-radius: 50%; background: rgba(15, 23, 42, 0.65); color: #f8fafc; font-size: 2rem; line-height: 1; cursor: pointer; }
+.lightbox-arrow:hover { background: var(--primary-blue); }
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+.lightbox-caption { position: absolute; left: 0; right: 0; bottom: 1.2vh; padding: 0 16px; color: #f8fafc; font-size: 0.95rem; text-align: center; pointer-events: none; }
+.lightbox-arrow[hidden], .lightbox-caption[hidden] { display: none; }
 
 /* --- Project detail pages --- */
 .detail-grid {
